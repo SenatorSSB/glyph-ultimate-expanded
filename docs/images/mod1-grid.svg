@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="518" viewBox="0 0 990 518" font-family="Arial, Helvetica, sans-serif" fill="#f3f8f8" text-anchor="middle">
+  <title>Mod1 · Nine independent stick positions</title>
+  <desc>Each direction has its own X and Y offset. The center applies when holding Mod1 without a direction. The arrows are the buttons pressed, and each dot shows the assigned offset.</desc>
+  <rect width="990" height="518" rx="18" fill="#0c1318"/>
+  <rect x="24" y="18" width="102" height="46" rx="23" fill="#51efd6"/>
+  <text x="75" y="50" fill="#0b2120" font-size="26" font-weight="bold" >Mod1</text>
+  <text x="148" y="49" fill="#f5fbfb" font-size="27" font-weight="bold" text-anchor="start">Hold the same button for all nine positions</text>
+  <text x="964" y="49" fill="#abc3d0" font-size="24" font-weight="bold" text-anchor="end">[X, Y]</text>
+  <rect x="10" y="82" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(84 149)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(-146.75)"><path d="M0 0H38.3" stroke="#51efd6" stroke-width="5.5" stroke-linecap="round"/><circle cx="38.3" r="8.3" fill="#51efd6"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <rect x="206" y="98" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(229 121) rotate(-135) scale(1)"/>
+  <text x="229" y="185" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[−61, 40]</text>
+  <rect x="336" y="82" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(410 149)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(-90.00)"><path d="M0 0H21.0" stroke="#51efd6" stroke-width="5.5" stroke-linecap="round"/><circle cx="21.0" r="8.3" fill="#51efd6"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <rect x="532" y="98" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(555 121) rotate(-90) scale(1)"/>
+  <text x="555" y="185" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[0, 40]</text>
+  <rect x="662" y="82" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(736 149)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(-33.25)"><path d="M0 0H38.3" stroke="#51efd6" stroke-width="5.5" stroke-linecap="round"/><circle cx="38.3" r="8.3" fill="#51efd6"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <rect x="858" y="98" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(881 121) rotate(-45) scale(1)"/>
+  <text x="881" y="185" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[61, 40]</text>
+  <rect x="10" y="226" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(84 293)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(180.00)"><path d="M0 0H31.0" stroke="#51efd6" stroke-width="5.5" stroke-linecap="round"/><circle cx="31.0" r="8.3" fill="#51efd6"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <rect x="206" y="242" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(229 265) rotate(180) scale(1)"/>
+  <text x="229" y="329" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[−59, 0]</text>
+  <rect x="336" y="226" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(410 293)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <text x="555" y="278" fill="#f5fbfb" font-size="22" font-weight="bold" >No direction</text>
+  <text x="555" y="329" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[0, 0]</text>
+  <rect x="662" y="226" width="318" height="135" rx="12" fill="#1e303a"/>
+  <g transform="translate(736 293)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(0.00)"><path d="M0 0H31.0" stroke="#ffcf6e" stroke-width="5.5" stroke-linecap="round"/><circle cx="31.0" r="8.3" fill="#ffcf6e"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#ffcf6e" stroke-width="2.5"/></g>
+  <rect x="858" y="242" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(881 265) rotate(0) scale(1)"/>
+  <text x="881" y="329" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[59, 0]</text>
+  <rect x="10" y="370" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(84 437)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(124.32)"><path d="M0 0H40.1" stroke="#51efd6" stroke-width="5.5" stroke-linecap="round"/><circle cx="40.1" r="8.3" fill="#51efd6"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <rect x="206" y="386" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(229 409) rotate(135) scale(1)"/>
+  <text x="229" y="473" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[−43, −63]</text>
+  <rect x="336" y="370" width="318" height="135" rx="12" fill="#17232a"/>
+  <g transform="translate(410 437)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(90.00)"><path d="M0 0H40.4" stroke="#51efd6" stroke-width="5.5" stroke-linecap="round"/><circle cx="40.4" r="8.3" fill="#51efd6"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#51efd6" stroke-width="2.5"/></g>
+  <rect x="532" y="386" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(555 409) rotate(90) scale(1)"/>
+  <text x="555" y="473" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[0, −77]</text>
+  <rect x="662" y="370" width="318" height="135" rx="12" fill="#1e303a"/>
+  <g transform="translate(736 437)">
+  <circle r="52" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-49 0H49 M0 -49V49" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(55.68)"><path d="M0 0H40.1" stroke="#82c7ff" stroke-width="5.5" stroke-linecap="round"/><circle cx="40.1" r="8.3" fill="#82c7ff"/></g>
+  <circle r="3.9" fill="#0b1216" stroke="#82c7ff" stroke-width="2.5"/></g>
+  <rect x="858" y="386" width="46" height="46" rx="23" fill="#eff7f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(881 409) rotate(45) scale(1)"/>
+  <text x="881" y="473" fill="#f1f8fb" font-size="24" font-weight="normal" font-family="Menlo, Consolas, monospace">[43, −63]</text>
+</svg>

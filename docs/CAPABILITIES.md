@@ -1,0 +1,28 @@
+# Compatibility and known issues
+
+**Beta 1 is for the Glyph Mk6 and Super Smash Bros. Ultimate.** Use the [matching Senscope beta](https://github.com/SenatorSSB/senscope-app/releases) to edit profiles. The official Limit Labs Configurator, stock firmware and older development builds use different formats. [Back up before switching](USAGE.md#which-file-fits).
+
+## Choose a connection
+
+| What you want to do | Connection |
+| --- | --- |
+| Play on the original Nintendo Switch through an adapter | GameCube. Senscope’s Ultimate maps and move searches use GameCube adapter data. |
+| Play on the original Nintendo Switch with a USB cable | Switch USB. You can edit and test button combinations in Senscope. The move maps still use GameCube adapter data. |
+| Play on a computer | XInput or DInput, depending on the game and operating system. |
+| Transfer profiles from a computer | USB in **Connect to Configurator** mode. Use the Senscope launcher with Chrome or the [profile CLI](https://github.com/SenatorSSB/senscope-app/blob/main/tools/profile/README.md#connect-directly-to-glyph). |
+
+You can keep **1–30 profiles** on Glyph. Fresh Install includes four editable starters. Everything, Platform Fighter, FGC and Split FGC describe the physical plates. All four starters are for Ultimate. Each connection can have its own [startup profile](USAGE.md#choose-a-profile-on-glyph).
+
+## Known limits
+
+- **Large libraries take longer.** Startup, profile switching, connecting and transfers can slow down. Export the complete set and keep just your regular profiles on Glyph for a faster start.
+- **Brightness can revert.** Recheck **RGB Brightness** after entering Configurator, even if you didn’t upload. This is separate from the button colours saved in each profile.
+- **Interrupted uploads can leave Glyph unable to play.** Keep the recovery copy. [Check what was saved](USAGE.md#recovery) before retrying.
+
+## Identify Beta 1
+
+Open **About** on Glyph. The version for the Beta 1 Fresh Install is `7565af2`. When reporting a problem, include that number, your plate and how you connected.
+
+## Hardware coverage
+
+Beta 1 was tested on a Glyph Mk6 with the Everything plate, using Mac XInput, direct USB on the original Switch and a GameCube adapter on the original Switch. Other plates, Switch 2, DInput, keyboard, Nunchuk and physical interruption during uploads remain unverified. See [mode selection](../src/core/mode_selection.cpp) and [input handling](../src/core/InputMode.cpp) for the available connections.

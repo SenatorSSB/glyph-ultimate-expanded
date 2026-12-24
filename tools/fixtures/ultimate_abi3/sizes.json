@@ -1,0 +1,79 @@
+{
+  "multi": {
+    "bodyBytes": 223,
+    "bodySha256": "f68fd18e34cbc026baaf9b7fd9e686f0505de4e33cea5970af83ef568436e4a8",
+    "wrapperBytes": 228,
+    "wrapperSha256": "928dc8018b678f281a1a50f274bf27c1ab86bfe402d3abb326f2a33d038c38c0",
+    "programSha256": "84d4d27d1f5a956047d61da222010240034d26e5b2b492d8066737245cdb4c5b",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 36,
+    "fixedAssetBytes": 0,
+    "effectBytes": 48
+  },
+  "last": {
+    "bodyBytes": 179,
+    "bodySha256": "4eba7caa6776a84fddbca179c4c4610be3cd9ff764083cf247137d8bc8089aee",
+    "wrapperBytes": 184,
+    "wrapperSha256": "5db69f7f0a316b7477dc2631f6190d2606be785c5de84deb8c8cb63d9da3d68f",
+    "programSha256": "a1ba54d14012f5c097e9ef1c076c911f660de15805589cb4de987b0ba8d336db",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 18,
+    "fixedAssetBytes": 0,
+    "effectBytes": 24
+  },
+  "nr": {
+    "bodyBytes": 179,
+    "bodySha256": "d2b054b862a491e02290d36ddaacc0ded6f19e64e433ceeaa38505057adca5e2",
+    "wrapperBytes": 184,
+    "wrapperSha256": "b3727d73f3ced4a09c4322a395bad8dfc2ce247c04cc982f1335dc6ba710cc99",
+    "programSha256": "05b399bc78ad34e22b409a2897ccb930fe2d927a229056940130c10998064df6",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 18,
+    "fixedAssetBytes": 0,
+    "effectBytes": 24
+  },
+  "sparse": {
+    "bodyBytes": 326,
+    "bodySha256": "e091889a5769e12cca9ed70cb430aa38ffe99e5b3e9d1a106507ee186684299d",
+    "wrapperBytes": 331,
+    "wrapperSha256": "4cfa9f780c0aaa4506a46d2f60825449c46f5faa3f56f9e74053f41c2c564b61",
+    "programSha256": "c984f22465bf78ac6dded386ef5830c5353af75fe336e5a87d53b672cd71e64d",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 54,
+    "fixedAssetBytes": 0,
+    "effectBytes": 84
+  },
+  "fixed": {
+    "bodyBytes": 200,
+    "bodySha256": "1cc5479facc53f2ebf5e7fe68fc67c584a3979617fef8b99b31604476525b92f",
+    "wrapperBytes": 205,
+    "wrapperSha256": "5ef974bdf68a75057da4df7a75c158bba8cabf056712d26f78b5220e5d704406",
+    "programSha256": "7d62620a48a7eb2ff34d2a85a1403a1339832c9907d502bc60f9b728154a47d3",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 18,
+    "fixedAssetBytes": 2,
+    "effectBytes": 36
+  },
+  "minimal": {
+    "bodyBytes": 130,
+    "bodySha256": "59a4d253b576d922242e5befaf1bac20f8e1c91514fc1005e776940dd67788c1",
+    "wrapperBytes": 135,
+    "wrapperSha256": "907aa460d63169a6fe51d4aa00c75e917e6f263161320f1089149ace8defc01f",
+    "programSha256": "824d9418d2397b6dad77daeac9b449594e94f60f55734822f1afeaf52890fcc5",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 0,
+    "fixedAssetBytes": 2,
+    "effectBytes": 24
+  },
+  "maximum": {
+    "bodyBytes": 3336,
+    "bodySha256": "2832dbf18b6279ca92584045a32465d78242bf4d3e301085b4c688880b1d9742",
+    "wrapperBytes": 3341,
+    "wrapperSha256": "c50caf4f391d3c0b615d38e5c1393b21328b4d1eecb120b23cbb6d4771cfb876",
+    "programSha256": "1cf2c5632a8c1663e242fe84bc4a2677c2a79cda9663e001d0bc4fb3209add5b",
+    "preprocessingSha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+    "ninePointAssetBytes": 18,
+    "fixedAssetBytes": 0,
+    "effectBytes": 1536
+  }
+}

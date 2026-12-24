@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" font-family="Arial, Helvetica, sans-serif" fill="#f3f8f8" text-anchor="middle">
+  <title>Four uses for Mod1</title>
+  <desc>Right for maximum walking input, down-right for aiming during recovery, down-right with A for an angled forward tilt and down-right with B for standing Down B. Offsets in brackets.</desc>
+  <rect width="1040" height="360" rx="18" fill="#0c1318"/>
+  <rect x="5" y="5" width="250" height="350" rx="14" fill="#17232a"/>
+  <rect x="49" y="24" width="86" height="42" rx="21" fill="#51efd6"/>
+  <text x="92" y="53" fill="#0c201e" font-size="23" font-weight="bold" >Mod1</text>
+  <text x="150" y="53" fill="#f5fbfb" font-size="25" font-weight="bold" >+</text>
+  <rect x="164" y="24" width="42" height="42" rx="21" fill="#eef6f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(185 45) rotate(0) scale(0.86)"/>
+  <g transform="translate(130 158)">
+  <circle r="70" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-67 0H67 M0 -67V67" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(0.00)"><path d="M0 0H51.8" stroke="#ffcf6e" stroke-width="7.3" stroke-linecap="round"/><circle cx="51.8" r="11.2" fill="#ffcf6e"/></g>
+  <circle r="5.2" fill="#0b1216" stroke="#ffcf6e" stroke-width="2.5"/></g>
+  <text x="130" y="262" fill="#ffcf6e" font-size="23" font-weight="bold" >Max walk</text>
+  <text x="130" y="295" fill="#f5fbfb" font-size="23" font-weight="bold" >Horizontal</text>
+  <text x="130" y="333" fill="#f1f8fb" font-size="25" font-weight="normal" font-family="Menlo, Consolas, monospace">[59, 0]</text>
+  <rect x="265" y="5" width="250" height="350" rx="14" fill="#17232a"/>
+  <rect x="309" y="24" width="86" height="42" rx="21" fill="#51efd6"/>
+  <text x="352" y="53" fill="#0c201e" font-size="23" font-weight="bold" >Mod1</text>
+  <text x="410" y="53" fill="#f5fbfb" font-size="25" font-weight="bold" >+</text>
+  <rect x="424" y="24" width="42" height="42" rx="21" fill="#eef6f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(445 45) rotate(45) scale(0.86)"/>
+  <g transform="translate(390 158)">
+  <circle r="70" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-67 0H67 M0 -67V67" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(60.00)"><path d="M0 0H51.8" stroke="#82c7ff" stroke-width="7.3" stroke-linecap="round"/><circle cx="51.8" r="11.2" fill="#82c7ff"/></g>
+  <circle r="5.2" fill="#0b1216" stroke="#82c7ff" stroke-width="2.5"/></g>
+  <text x="390" y="262" fill="#82c7ff" font-size="23" font-weight="bold" >Up B travel</text>
+  <text x="390" y="295" fill="#f5fbfb" font-size="23" font-weight="bold" >60° down</text>
+  <text x="390" y="333" fill="#f1f8fb" font-size="25" font-weight="normal" font-family="Menlo, Consolas, monospace">[43, −63]</text>
+  <rect x="525" y="5" width="250" height="350" rx="14" fill="#17232a"/>
+  <rect x="538" y="24" width="86" height="42" rx="21" fill="#51efd6"/>
+  <text x="581" y="53" fill="#0c201e" font-size="23" font-weight="bold" >Mod1</text>
+  <text x="639" y="53" fill="#f5fbfb" font-size="25" font-weight="bold" >+</text>
+  <rect x="653" y="24" width="42" height="42" rx="21" fill="#eef6f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(674 45) rotate(45) scale(0.86)"/>
+  <text x="710" y="53" fill="#f5fbfb" font-size="24" font-weight="bold" >+</text>
+  <rect x="720" y="24" width="42" height="42" rx="21" fill="#9dea9a"/>
+  <text x="741" y="53" fill="#0c201e" font-size="24" font-weight="bold" >A</text>
+  <g transform="translate(650 158)">
+  <circle r="70" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-67 0H67 M0 -67V67" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(20.00)"><path d="M0 0H51.8" stroke="#9dea9a" stroke-width="7.3" stroke-linecap="round"/><circle cx="51.8" r="11.2" fill="#9dea9a"/></g>
+  <circle r="5.2" fill="#0b1216" stroke="#9dea9a" stroke-width="2.5"/></g>
+  <text x="650" y="262" fill="#9dea9a" font-size="23" font-weight="bold" >Down-angled F-tilt</text>
+  <text x="650" y="295" fill="#f5fbfb" font-size="23" font-weight="bold" >20° down</text>
+  <text x="650" y="333" fill="#f1f8fb" font-size="25" font-weight="normal" font-family="Menlo, Consolas, monospace">[59, −31]</text>
+  <rect x="785" y="5" width="250" height="350" rx="14" fill="#17232a"/>
+  <rect x="798" y="24" width="86" height="42" rx="21" fill="#51efd6"/>
+  <text x="841" y="53" fill="#0c201e" font-size="23" font-weight="bold" >Mod1</text>
+  <text x="899" y="53" fill="#f5fbfb" font-size="25" font-weight="bold" >+</text>
+  <rect x="913" y="24" width="42" height="42" rx="21" fill="#eef6f7"/>
+  <path d="M-13 0H13 M2 -11L13 0 2 11" fill="none" stroke="#101c20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" transform="translate(934 45) rotate(45) scale(0.86)"/>
+  <text x="970" y="53" fill="#f5fbfb" font-size="24" font-weight="bold" >+</text>
+  <rect x="980" y="24" width="42" height="42" rx="21" fill="#ff9497"/>
+  <text x="1001" y="53" fill="#0c201e" font-size="24" font-weight="bold" >B</text>
+  <g transform="translate(910 158)">
+  <circle r="70" fill="#091115" stroke="#5d7780" stroke-width="2"/>
+  <path d="M-67 0H67 M0 -67V67" stroke="#546d74" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g transform="rotate(70.00)"><path d="M0 0H51.8" stroke="#ff9497" stroke-width="7.3" stroke-linecap="round"/><circle cx="51.8" r="11.2" fill="#ff9497"/></g>
+  <circle r="5.2" fill="#0b1216" stroke="#ff9497" stroke-width="2.5"/></g>
+  <text x="910" y="262" fill="#ff9497" font-size="23" font-weight="bold" >Standing Down B</text>
+  <text x="910" y="295" fill="#f5fbfb" font-size="23" font-weight="bold" >70° down</text>
+  <text x="910" y="333" fill="#f1f8fb" font-size="25" font-weight="normal" font-family="Menlo, Consolas, monospace">[35, −70]</text>
+</svg>

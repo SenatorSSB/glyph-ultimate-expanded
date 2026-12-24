@@ -1,0 +1,159 @@
+{
+  "formatVersion": 3,
+  "preprocessing": {
+    "mode": "MODE_ULTIMATE",
+    "remaps": [],
+    "socd": []
+  },
+  "axisPolicies": {
+    "lsHorizontal": "neutral",
+    "lsVertical": "neutral",
+    "rsHorizontal": "neutral",
+    "rsVertical": "neutral"
+  },
+  "predicates": [],
+  "groups": [
+    {
+      "physical": "RF1",
+      "base": {
+        "directions": [
+          "leftStickRight",
+          "leftStickUp",
+          "rightStickLeft",
+          "rightStickDown"
+        ],
+        "digital": [
+          "buttonA",
+          "buttonB",
+          "buttonR"
+        ],
+        "modifier": "Dual"
+      },
+      "overrides": []
+    },
+    {
+      "physical": "LF1",
+      "base": {
+        "directions": [
+          "leftStickLeft"
+        ],
+        "digital": [],
+        "modifier": null
+      },
+      "overrides": []
+    },
+    {
+      "physical": "LF2",
+      "base": {
+        "directions": [
+          "leftStickDown"
+        ],
+        "digital": [],
+        "modifier": null
+      },
+      "overrides": []
+    },
+    {
+      "physical": "RF2",
+      "base": {
+        "directions": [
+          "rightStickRight"
+        ],
+        "digital": [],
+        "modifier": null
+      },
+      "overrides": []
+    },
+    {
+      "physical": "RF3",
+      "base": {
+        "directions": [
+          "rightStickUp"
+        ],
+        "digital": [],
+        "modifier": null
+      },
+      "overrides": []
+    }
+  ],
+  "modifiers": [
+    "Dual"
+  ],
+  "assets": {
+    "Grid": [
+      [28, 28],
+      [128, 28],
+      [228, 28],
+      [28, 128],
+      [128, 128],
+      [228, 128],
+      [28, 228],
+      [128, 228],
+      [228, 228]
+    ],
+    "Tilt": [
+      [72, 94],
+      [131, 94],
+      [165, 94],
+      [72, 127],
+      [131, 127],
+      [165, 127],
+      [72, 175],
+      [131, 175],
+      [165, 175]
+    ]
+  },
+  "effects": [
+    {
+      "target": "leftStick",
+      "priority": 255,
+      "asset": "Grid",
+      "when": "true",
+      "modifiers": [],
+      "xSource": "lsX",
+      "ySource": "lsY"
+    },
+    {
+      "target": "rightStick",
+      "priority": 255,
+      "asset": "Grid",
+      "when": "true",
+      "modifiers": [],
+      "xSource": "rsX",
+      "ySource": "rsY"
+    },
+    {
+      "target": "leftStick",
+      "priority": 20,
+      "asset": "Tilt",
+      "when": "true",
+      "modifiers": [
+        "Dual"
+      ],
+      "xSource": "lsX",
+      "ySource": "lsY"
+    },
+    {
+      "target": "rightStick",
+      "priority": 20,
+      "asset": "Grid",
+      "when": "true",
+      "modifiers": [
+        "Dual"
+      ],
+      "xSource": "rsX",
+      "ySource": "rsY"
+    }
+  ],
+  "triggers": [],
+  "gates": {
+    "leftStickDigital": "true",
+    "rightStickDigital": "true",
+    "dpad": "false"
+  },
+  "dpad": {
+    "routeToDpad": false,
+    "bypassLeftStick": false,
+    "suppressLeftStickDigital": false
+  }
+}

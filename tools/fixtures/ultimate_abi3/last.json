@@ -1,0 +1,126 @@
+{
+  "formatVersion": 3,
+  "preprocessing": {
+    "mode": "MODE_ULTIMATE",
+    "remaps": [],
+    "socd": []
+  },
+  "axisPolicies": {
+    "lsHorizontal": "last",
+    "lsVertical": "neutral",
+    "rsHorizontal": "neutral",
+    "rsVertical": "neutral"
+  },
+  "predicates": [
+    {
+      "name": "Layer",
+      "all": [
+        "original:LT3"
+      ],
+      "any": [],
+      "none": []
+    }
+  ],
+  "groups": [
+    {
+      "physical": "LF3",
+      "base": {
+        "directions": [
+          "leftStickLeft"
+        ],
+        "digital": [],
+        "modifier": null
+      },
+      "overrides": []
+    },
+    {
+      "physical": "RF1",
+      "base": {
+        "directions": [],
+        "digital": [
+          "buttonA"
+        ],
+        "modifier": null
+      },
+      "overrides": [
+        {
+          "predicate": "Layer",
+          "priority": 1,
+          "bundle": {
+            "directions": [
+              "leftStickRight"
+            ],
+            "digital": [],
+            "modifier": null
+          }
+        }
+      ]
+    },
+    {
+      "physical": "RF2",
+      "base": {
+        "directions": [],
+        "digital": [],
+        "modifier": null
+      },
+      "overrides": [
+        {
+          "predicate": "Layer",
+          "priority": 1,
+          "bundle": {
+            "directions": [
+              "leftStickRight"
+            ],
+            "digital": [],
+            "modifier": null
+          }
+        }
+      ]
+    }
+  ],
+  "modifiers": [],
+  "assets": {
+    "Grid": [
+      [28, 28],
+      [128, 28],
+      [228, 28],
+      [28, 128],
+      [128, 128],
+      [228, 128],
+      [28, 228],
+      [128, 228],
+      [228, 228]
+    ]
+  },
+  "effects": [
+    {
+      "target": "leftStick",
+      "priority": 255,
+      "asset": "Grid",
+      "when": "true",
+      "modifiers": [],
+      "xSource": "lsX",
+      "ySource": "lsY"
+    },
+    {
+      "target": "rightStick",
+      "priority": 255,
+      "asset": "Grid",
+      "when": "true",
+      "modifiers": [],
+      "xSource": "rsX",
+      "ySource": "rsY"
+    }
+  ],
+  "triggers": [],
+  "gates": {
+    "leftStickDigital": "true",
+    "rightStickDigital": "true",
+    "dpad": "false"
+  },
+  "dpad": {
+    "routeToDpad": false,
+    "bypassLeftStick": false,
+    "suppressLeftStickDigital": false
+  }
+}

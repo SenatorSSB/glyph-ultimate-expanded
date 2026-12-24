@@ -1,0 +1,89 @@
+{
+  "format": "senscope-glyph-project",
+  "format_version": 2,
+  "native_format_version": 3,
+  "glyph_source_pin": "16015011f9c84a82c8c5346a08380c4117331508",
+  "project_id": "f3aec923-7663-4346-acad-1d69fd0de137",
+  "native_source_text": "{\n  \"formatVersion\": 3,\n  \"preprocessing\": {\n    \"mode\": \"MODE_ULTIMATE\",\n    \"remaps\": [],\n    \"socd\": []\n  },\n  \"axisPolicies\": {\n    \"lsHorizontal\": \"last\",\n    \"lsVertical\": \"last\",\n    \"rsHorizontal\": \"last\",\n    \"rsVertical\": \"last\"\n  },\n  \"predicates\": [],\n  \"groups\": [\n    {\n      \"physical\": \"LF8\",\n      \"base\": {\n        \"directions\": [\n          \"leftStickLeft\"\n        ],\n        \"digital\": [],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"LF7\",\n      \"base\": {\n        \"directions\": [\n          \"leftStickDown\"\n        ],\n        \"digital\": [],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"LT6\",\n      \"base\": {\n        \"directions\": [\n          \"leftStickUp\"\n        ],\n        \"digital\": [],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"LF6\",\n      \"base\": {\n        \"directions\": [\n          \"leftStickRight\"\n        ],\n        \"digital\": [],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF10\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"buttonR\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF11\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"buttonB\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF12\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"buttonX\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF1\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [],\n        \"modifier\": \"Hold_1_RmxpcHBlcg\"\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF13\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [],\n        \"modifier\": \"Hold_1_VGlsdDE\"\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"MB7\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"start\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF15\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"triggerLDigital\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF14\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [],\n        \"modifier\": \"Hold_1_VGlsdDI\"\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF16\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"buttonA\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"RF5\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"triggerRDigital\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    },\n    {\n      \"physical\": \"MB6\",\n      \"base\": {\n        \"directions\": [],\n        \"digital\": [\n          \"buttonY\"\n        ],\n        \"modifier\": null\n      },\n      \"overrides\": []\n    }\n  ],\n  \"modifiers\": [\n    \"Hold_1_VGlsdDE\",\n    \"Hold_1_VGlsdDI\",\n    \"Hold_1_RmxpcHBlcg\"\n  ],\n  \"assets\": {\n    \"BaseLeft\": [\n      [\n        61,\n        51\n      ],\n      [\n        128,\n        51\n      ],\n      [\n        195,\n        51\n      ],\n      [\n        61,\n        128\n      ],\n      [\n        128,\n        128\n      ],\n      [\n        195,\n        128\n      ],\n      [\n        61,\n        205\n      ],\n      [\n        128,\n        205\n      ],\n      [\n        195,\n        205\n      ]\n    ],\n    \"BaseRight\": [\n      [\n        28,\n        28\n      ],\n      [\n        128,\n        28\n      ],\n      [\n        228,\n        28\n      ],\n      [\n        28,\n        128\n      ],\n      [\n        128,\n        128\n      ],\n      [\n        228,\n        128\n      ],\n      [\n        28,\n        228\n      ],\n      [\n        128,\n        228\n      ],\n      [\n        228,\n        228\n      ]\n    ],\n    \"Map_1_VGlsdDE\": [\n      [\n        77,\n        79\n      ],\n      [\n        128,\n        87\n      ],\n      [\n        179,\n        79\n      ],\n      [\n        69,\n        128\n      ],\n      [\n        128,\n        128\n      ],\n      [\n        187,\n        128\n      ],\n      [\n        77,\n        177\n      ],\n      [\n        128,\n        169\n      ],\n      [\n        179,\n        177\n      ]\n    ],\n    \"Map_1_VGlsdDI\": [\n      [\n        94,\n        87\n      ],\n      [\n        128,\n        87\n      ],\n      [\n        162,\n        87\n      ],\n      [\n        93,\n        128\n      ],\n      [\n        128,\n        128\n      ],\n      [\n        163,\n        128\n      ],\n      [\n        94,\n        169\n      ],\n      [\n        128,\n        169\n      ],\n      [\n        162,\n        169\n      ]\n    ],\n    \"Map_1_RmxpcHBlcg\": [\n      [\n        187,\n        78\n      ],\n      [\n        128,\n        78\n      ],\n      [\n        69,\n        78\n      ],\n      [\n        187,\n        128\n      ],\n      [\n        128,\n        128\n      ],\n      [\n        69,\n        128\n      ],\n      [\n        187,\n        177\n      ],\n      [\n        128,\n        178\n      ],\n      [\n        69,\n        177\n      ]\n    ]\n  },\n  \"effects\": [\n    {\n      \"target\": \"leftStick\",\n      \"asset\": \"BaseLeft\",\n      \"priority\": 255,\n      \"when\": \"true\",\n      \"modifiers\": [],\n      \"xSource\": \"lsX\",\n      \"ySource\": \"lsY\"\n    },\n    {\n      \"target\": \"rightStick\",\n      \"asset\": \"BaseRight\",\n      \"priority\": 255,\n      \"when\": \"true\",\n      \"modifiers\": [],\n      \"xSource\": \"rsX\",\n      \"ySource\": \"rsY\"\n    },\n    {\n      \"target\": \"leftStick\",\n      \"asset\": \"Map_1_VGlsdDE\",\n      \"priority\": 0,\n      \"when\": \"true\",\n      \"modifiers\": [\n        \"Hold_1_VGlsdDE\"\n      ],\n      \"xSource\": \"lsX\",\n      \"ySource\": \"lsY\"\n    },\n    {\n      \"target\": \"leftStick\",\n      \"asset\": \"Map_1_VGlsdDI\",\n      \"priority\": 1,\n      \"when\": \"true\",\n      \"modifiers\": [\n        \"Hold_1_VGlsdDI\"\n      ],\n      \"xSource\": \"lsX\",\n      \"ySource\": \"lsY\"\n    },\n    {\n      \"target\": \"leftStick\",\n      \"asset\": \"Map_1_RmxpcHBlcg\",\n      \"priority\": 2,\n      \"when\": \"true\",\n      \"modifiers\": [\n        \"Hold_1_RmxpcHBlcg\"\n      ],\n      \"xSource\": \"lsX\",\n      \"ySource\": \"lsY\"\n    }\n  ],\n  \"triggers\": [\n    {\n      \"target\": \"triggerL\",\n      \"priority\": 0,\n      \"when\": \"original:RF15\",\n      \"value\": 254\n    },\n    {\n      \"target\": \"triggerR\",\n      \"priority\": 0,\n      \"when\": \"original:RF5\",\n      \"value\": 254\n    }\n  ],\n  \"gates\": {\n    \"leftStickDigital\": \"false\",\n    \"rightStickDigital\": \"false\",\n    \"dpad\": \"false\"\n  },\n  \"dpad\": {\n    \"routeToDpad\": false,\n    \"bypassLeftStick\": false,\n    \"suppressLeftStickDigital\": false\n  }\n}\n",
+  "authoring_origin": "authored",
+  "layout_plate": 2,
+  "package_settings": {
+    "name": "Starter FGC",
+    "rank": 0,
+    "backends": [
+      1,
+      2,
+      3,
+      7
+    ],
+    "rgb": {
+      "buttonColors": [
+        {
+          "button": 31,
+          "color": 16450807
+        },
+        {
+          "button": 21,
+          "color": 16450807
+        },
+        {
+          "button": 29,
+          "color": 249086
+        },
+        {
+          "button": 30,
+          "color": 249086
+        },
+        {
+          "button": 8,
+          "color": 6775651
+        },
+        {
+          "button": 7,
+          "color": 6775651
+        },
+        {
+          "button": 6,
+          "color": 6775651
+        },
+        {
+          "button": 38,
+          "color": 6775651
+        },
+        {
+          "button": 26,
+          "color": 10489037
+        },
+        {
+          "button": 27,
+          "color": 16385542
+        },
+        {
+          "button": 28,
+          "color": 9798531
+        },
+        {
+          "button": 17,
+          "color": 249086
+        },
+        {
+          "button": 32,
+          "color": 914216
+        },
+        {
+          "button": 49,
+          "color": 974977
+        }
+      ],
+      "defaultColor": 0,
+      "animation": 1,
+      "speed": 0
+    }
+  },
+  "stored_labels": [
+    {
+      "slot": 0,
+      "displayName": "Neutral"
+    }
+  ]
+}

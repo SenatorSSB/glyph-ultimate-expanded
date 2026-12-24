@@ -1,0 +1,94 @@
+{
+  "compiler": {
+    "name": "@senscope/glyph-native",
+    "version": "0.0.0",
+    "abi3CompilerSha256": "83c2a9bc9510562bbf80891c2be7cb18ac4c670b9b94bc3774c11c02e697a4a9",
+    "packageCompilerSha256": "d191fd6d46c327d8bd02a8e70eeb1d6e1cab172a6d891e241fd928f112a86860"
+  },
+  "glyphSourcePin": "16015011f9c84a82c8c5346a08380c4117331508",
+  "portableProjectVersion": 2,
+  "nativeAbi": 3,
+  "packageBodyVersion": 2,
+  "setFormat": "senscope-abi3-set",
+  "setVersion": 1,
+  "setDigest": "fdb39cd8c91668569849bc452797284d64b7045bea3a0aa340d6ccd54a407b5f",
+  "backends": {
+    "dinput": 1,
+    "xinput": 2,
+    "gamecube": 3,
+    "switch": 7
+  },
+  "defaults": {
+    "dinput": "212537c4-87a8-4362-8e8e-d89df687fc4b",
+    "xinput": "212537c4-87a8-4362-8e8e-d89df687fc4b",
+    "gamecube": "212537c4-87a8-4362-8e8e-d89df687fc4b",
+    "switch": "212537c4-87a8-4362-8e8e-d89df687fc4b"
+  },
+  "profiles": [
+    {
+      "file": "starter-full.senscope.json",
+      "sourceSha256": "1defe2e4bad2e5984ea32fc2d2711f72fb195de255af907f3c2d0de9cbefa5d6",
+      "projectId": "212537c4-87a8-4362-8e8e-d89df687fc4b",
+      "name": "Starter Full",
+      "plate": 1,
+      "rank": 0,
+      "nativeBodySha256": "754deb3d2126cb46432f13e4729892fe685a9ae3d1ec666c705cd09ad38ef85f",
+      "wrapperSha256": "d3148885f69ab817b7a934b42e2ee500cce5324387b4d9a9fa899a1f7ffcac67",
+      "rgbSha256": "7c71dd01d4b06b75b458f63f8b8921539e19c2e3249b818892d8766f361f6d2e",
+      "authoringBytes": 180,
+      "authoringSha256": "9c26c4f172ae902ab06b7f1d7b1c6f291a8f0ccabeec4b90ac966b5f5c56dab3",
+      "nameStorage": "included",
+      "packageBytes": 813,
+      "packageSha256": "2095335d08cedc80927ea962d8ae59ea97eb508ea578bb8dc569bd6d6c628417"
+    },
+    {
+      "file": "starter-plat.senscope.json",
+      "sourceSha256": "49721e09aec58ca78125a0d8c4f416a9efbbbfd783683001e128c28928aca34c",
+      "projectId": "7fb6af2c-4fd9-40c1-87b6-3fa9dc68ea47",
+      "name": "Starter Plat",
+      "plate": 4,
+      "rank": 1,
+      "nativeBodySha256": "754deb3d2126cb46432f13e4729892fe685a9ae3d1ec666c705cd09ad38ef85f",
+      "wrapperSha256": "d3148885f69ab817b7a934b42e2ee500cce5324387b4d9a9fa899a1f7ffcac67",
+      "rgbSha256": "7c71dd01d4b06b75b458f63f8b8921539e19c2e3249b818892d8766f361f6d2e",
+      "authoringBytes": 180,
+      "authoringSha256": "9c26c4f172ae902ab06b7f1d7b1c6f291a8f0ccabeec4b90ac966b5f5c56dab3",
+      "nameStorage": "included",
+      "packageBytes": 815,
+      "packageSha256": "59a3a9e9c6438fa4f531075a2c951c7206c2deaf3bddca225e0b0a8cdc2c0fae"
+    },
+    {
+      "file": "starter-fgc.senscope.json",
+      "sourceSha256": "78dfdceb8e7e73fd6b5737294eb918f4c434de4ea9045fd8887c3f92a71c50f1",
+      "projectId": "f3aec923-7663-4346-acad-1d69fd0de137",
+      "name": "Starter FGC",
+      "plate": 2,
+      "rank": 2,
+      "nativeBodySha256": "8dc69a8e962d88472202ab2f40459b743222e0df05cd374f3aa58d0af4063fb0",
+      "wrapperSha256": "5febdea0d5006f4e1916c75d49d1a5867475357a00cd6c0cf0f25c97b32c8f79",
+      "rgbSha256": "a7811fb15c6b3bd9d9016b854ac41864618fcc12508996726df5b70ebbf3979f",
+      "authoringBytes": 180,
+      "authoringSha256": "6bb6b6d81462d619afda849c2bb8e590c20c6fcb6b1323ccaa0a8fbf8ca1fa32",
+      "nameStorage": "included",
+      "packageBytes": 729,
+      "packageSha256": "7583069e57bc0c6fbd04cd866027f39d990a3c72051b171023512b9af492e271"
+    },
+    {
+      "file": "starter-split.senscope.json",
+      "sourceSha256": "2c0b2ec68a0ef0c542cd55de2d03510934a3df3970eea23b88a661ea086da0fc",
+      "projectId": "029410dc-8bc6-42d2-8f1a-9ce4762a5ff7",
+      "name": "Starter Split",
+      "plate": 3,
+      "rank": 3,
+      "nativeBodySha256": "84e48ec2ec57d2fdb4e0593c296da3d4a229b7bdbe4f0dd33afb4f704fb2c4cf",
+      "wrapperSha256": "d1c43a1139c72fde71324c5458a4e791e13e86d62f6c6d165c8156327d94607a",
+      "rgbSha256": "4eb8968a6760228f3e52a1cb7afcefba495ac0ec0652433d8bb3649377357fbc",
+      "authoringBytes": 180,
+      "authoringSha256": "e9923aa230015fe3027ec80ee73b6da43f3beeeae9f4aa8ff25076c969a4115b",
+      "nameStorage": "included",
+      "packageBytes": 743,
+      "packageSha256": "ef98ac5645407dca6fed806cf6a4f340012a7782c14fd7276a86aff5b79a05d5"
+    }
+  ],
+  "includeSha256": "06373da103496e64b37ec9135f05ca6e9a9af88466cdd83e420f5da7e4922c98"
+}

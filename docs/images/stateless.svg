@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="554" viewBox="0 0 1060 554" font-family="Arial, Helvetica, sans-serif" font-weight="bold" fill="#f4f8f8" text-anchor="middle">
+  <title>Example result. One button sends B. Two adjacent buttons send A and Z.</title>
+  <desc>Two views of the Everything plate. The same right-hand button is pressed in both. Adding its right-hand neighbor replaces B with A and Z.</desc>
+  <rect width="1060" height="554" rx="22" fill="#0c1318"/>
+  <g font-size="27">
+    <text x="290" y="40" fill="#51efd6">Buttons pressed</text>
+    <text x="832" y="40">Example result</text>
+  </g>
+  <defs>
+    <g id="row">
+      <rect x="14" y="-117" width="1032" height="234" rx="16" fill="#17232a"/>
+      <g fill="#30444e" stroke="#799099" stroke-width="1.8">
+        <circle cx="44.1" cy="-26.8" r="15"/>
+        <circle cx="82.2" cy="-51.5" r="15"/>
+        <circle cx="124.6" cy="-55.6" r="15"/>
+        <circle cx="167.0" cy="-35.0" r="15"/>
+        <circle cx="120.4" cy="-14.4" r="15"/>
+        <circle cx="413.0" cy="-35.0" r="15"/>
+        <circle cx="451.1" cy="-51.5" r="15"/>
+        <circle cx="493.5" cy="-47.4" r="15"/>
+        <circle cx="535.9" cy="-26.8" r="15"/>
+        <circle cx="413.0" cy="-76.2" r="15"/>
+        <circle cx="451.1" cy="-92.7" r="15"/>
+        <circle cx="493.5" cy="-88.6" r="15"/>
+        <circle cx="535.9" cy="-68.0" r="15"/>
+        <circle cx="446.9" cy="-6.2" r="15"/>
+        <circle cx="179.8" cy="68.0" r="15"/>
+        <circle cx="213.7" cy="92.7" r="15"/>
+        <circle cx="213.7" cy="43.3" r="15"/>
+        <circle cx="179.8" cy="18.5" r="15"/>
+        <circle cx="145.8" cy="43.3" r="15"/>
+        <circle cx="268.8" cy="59.7" r="18"/>
+        <circle cx="400.2" cy="68.0" r="15"/>
+        <circle cx="366.3" cy="92.7" r="15"/>
+        <circle cx="366.3" cy="43.3" r="15"/>
+        <circle cx="400.2" cy="18.5" r="15"/>
+        <circle cx="434.2" cy="43.3" r="15"/>
+        <circle cx="167.0" cy="-76.2" r="15"/>
+        <circle cx="213.7" cy="-68.0" r="15"/>
+        <circle cx="251.8" cy="-43.3" r="15"/>
+        <circle cx="290.0" cy="-22.7" r="15"/>
+        <circle cx="332.4" cy="-43.3" r="15"/>
+        <circle cx="374.8" cy="-43.3" r="15"/>
+        <circle cx="290.0" cy="-63.9" r="15"/>
+        <circle cx="332.4" cy="-84.5" r="15"/>
+        <circle cx="374.8" cy="-84.5" r="15"/>
+        <circle cx="323.9" cy="-2.1" r="15"/>
+      </g>
+      <path d="M578 0H636 M620 -16L636 0 620 16" stroke="#a2b7c0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g id="pressed">
+      <circle r="18" fill="#51efd6" stroke="#e2fffa" stroke-width="2"/>
+      <circle r="7" fill="#095447"/>
+    </g>
+    <path id="plus" d="M-11 0H11 M0 -11V11" stroke="#c5d5da" stroke-width="5" stroke-linecap="round"/>
+  </defs>
+  <g transform="translate(0 177)">
+    <use href="#row"/>
+    <use href="#pressed" x="451.1" y="-51.5"/>
+    <circle cx="832" r="41" cy="5" fill="#b84a50"/>
+    <circle cx="832" r="41" fill="#ff8887"/>
+    <text x="832" y="14" font-size="40" fill="#1d1517">B</text>
+  </g>
+  <g transform="translate(0 423)">
+    <use href="#row"/>
+    <use href="#pressed" x="451.1" y="-51.5"/>
+    <use href="#pressed" x="493.5" y="-47.4"/>
+    <circle cx="766" r="41" cy="5" fill="#4c9567"/>
+    <circle cx="766" r="41" fill="#94efaa"/>
+    <text x="766" y="14" font-size="40" fill="#10261b">A</text>
+    <use href="#plus" x="832"/>
+    <circle cx="898" r="41" cy="5" fill="#8562b4"/>
+    <circle cx="898" r="41" fill="#c7abff"/>
+    <text x="898" y="14" font-size="40" fill="#211332">Z</text>
+  </g>
+</svg>

@@ -1,0 +1,988 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glyph Ultimate native ABI3 source",
+  "$comment": "The compiler validates dependency order, active Config context, bank deduplication, masks, priorities, and the complete 3,336-byte extent.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "formatVersion": {
+      "const": 3
+    },
+    "preprocessing": {
+      "$ref": "#/$defs/preprocessing"
+    },
+    "axisPolicies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lsHorizontal": {
+          "enum": [
+            "off",
+            "neutral",
+            "preferNegative",
+            "preferPositive",
+            "last",
+            "lastNoReactivation"
+          ]
+        },
+        "lsVertical": {
+          "enum": [
+            "off",
+            "neutral",
+            "preferNegative",
+            "preferPositive",
+            "last",
+            "lastNoReactivation"
+          ]
+        },
+        "rsHorizontal": {
+          "enum": [
+            "off",
+            "neutral",
+            "preferNegative",
+            "preferPositive",
+            "last",
+            "lastNoReactivation"
+          ]
+        },
+        "rsVertical": {
+          "enum": [
+            "off",
+            "neutral",
+            "preferNegative",
+            "preferPositive",
+            "last",
+            "lastNoReactivation"
+          ]
+        }
+      },
+      "required": [
+        "lsHorizontal",
+        "lsVertical",
+        "rsHorizontal",
+        "rsVertical"
+      ]
+    },
+    "predicates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/predicate"
+      },
+      "maxItems": 96
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      },
+      "maxItems": 59
+    },
+    "modifiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/name"
+      },
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      },
+      "maxItems": 128,
+      "minItems": 2
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trigger"
+      },
+      "maxItems": 32
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "leftStickDigital": {
+          "$ref": "#/$defs/token"
+        },
+        "rightStickDigital": {
+          "$ref": "#/$defs/token"
+        },
+        "dpad": {
+          "$ref": "#/$defs/token"
+        }
+      },
+      "required": [
+        "leftStickDigital",
+        "rightStickDigital",
+        "dpad"
+      ]
+    },
+    "dpad": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "routeToDpad": {
+          "type": "boolean"
+        },
+        "bypassLeftStick": {
+          "type": "boolean"
+        },
+        "suppressLeftStickDigital": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "routeToDpad",
+        "bypassLeftStick",
+        "suppressLeftStickDigital"
+      ]
+    },
+    "bundleAssets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bundle"
+      },
+      "maxItems": 187
+    }
+  },
+  "required": [
+    "formatVersion",
+    "preprocessing",
+    "axisPolicies",
+    "predicates",
+    "groups",
+    "modifiers",
+    "assets",
+    "effects",
+    "triggers",
+    "gates",
+    "dpad"
+  ],
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "token": {
+      "oneOf": [
+        {
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "enum": [
+            "original:LF1",
+            "original:LF2",
+            "original:LF3",
+            "original:LF4",
+            "original:LF5",
+            "original:LF6",
+            "original:LF7",
+            "original:LF8",
+            "original:LF9",
+            "original:LF10",
+            "original:LF11",
+            "original:LF12",
+            "original:LF13",
+            "original:LF14",
+            "original:LF15",
+            "original:LF16",
+            "original:RF1",
+            "original:RF2",
+            "original:RF3",
+            "original:RF4",
+            "original:RF5",
+            "original:RF6",
+            "original:RF7",
+            "original:RF8",
+            "original:RF9",
+            "original:RF10",
+            "original:RF11",
+            "original:RF12",
+            "original:RF13",
+            "original:RF14",
+            "original:RF15",
+            "original:RF16",
+            "original:LT1",
+            "original:LT2",
+            "original:LT3",
+            "original:LT4",
+            "original:LT5",
+            "original:LT6",
+            "original:LT7",
+            "original:LT8",
+            "original:RT1",
+            "original:RT2",
+            "original:RT3",
+            "original:RT4",
+            "original:RT5",
+            "original:RT6",
+            "original:RT7",
+            "original:RT8",
+            "original:MB2",
+            "original:MB3",
+            "original:MB4",
+            "original:MB5",
+            "original:MB6",
+            "original:MB7",
+            "original:MB8",
+            "original:MB9",
+            "original:MB10",
+            "original:MB11",
+            "original:MB12",
+            "preSocd:LF1",
+            "preSocd:LF2",
+            "preSocd:LF3",
+            "preSocd:LF4",
+            "preSocd:LF5",
+            "preSocd:LF6",
+            "preSocd:LF7",
+            "preSocd:LF8",
+            "preSocd:LF9",
+            "preSocd:LF10",
+            "preSocd:LF11",
+            "preSocd:LF12",
+            "preSocd:LF13",
+            "preSocd:LF14",
+            "preSocd:LF15",
+            "preSocd:LF16",
+            "preSocd:RF1",
+            "preSocd:RF2",
+            "preSocd:RF3",
+            "preSocd:RF4",
+            "preSocd:RF5",
+            "preSocd:RF6",
+            "preSocd:RF7",
+            "preSocd:RF8",
+            "preSocd:RF9",
+            "preSocd:RF10",
+            "preSocd:RF11",
+            "preSocd:RF12",
+            "preSocd:RF13",
+            "preSocd:RF14",
+            "preSocd:RF15",
+            "preSocd:RF16",
+            "preSocd:LT1",
+            "preSocd:LT2",
+            "preSocd:LT3",
+            "preSocd:LT4",
+            "preSocd:LT5",
+            "preSocd:LT6",
+            "preSocd:LT7",
+            "preSocd:LT8",
+            "preSocd:RT1",
+            "preSocd:RT2",
+            "preSocd:RT3",
+            "preSocd:RT4",
+            "preSocd:RT5",
+            "preSocd:RT6",
+            "preSocd:RT7",
+            "preSocd:RT8",
+            "preSocd:MB2",
+            "preSocd:MB3",
+            "preSocd:MB4",
+            "preSocd:MB5",
+            "preSocd:MB6",
+            "preSocd:MB7",
+            "preSocd:MB8",
+            "preSocd:MB9",
+            "preSocd:MB10",
+            "preSocd:MB11",
+            "preSocd:MB12"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^condition:[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        }
+      ]
+    },
+    "preprocessing": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "MODE_ULTIMATE"
+        },
+        "remaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "physical": {
+                "type": "string",
+                "enum": [
+                  "LF1",
+                  "LF2",
+                  "LF3",
+                  "LF4",
+                  "LF5",
+                  "LF6",
+                  "LF7",
+                  "LF8",
+                  "LF9",
+                  "LF10",
+                  "LF11",
+                  "LF12",
+                  "LF13",
+                  "LF14",
+                  "LF15",
+                  "LF16",
+                  "RF1",
+                  "RF2",
+                  "RF3",
+                  "RF4",
+                  "RF5",
+                  "RF6",
+                  "RF7",
+                  "RF8",
+                  "RF9",
+                  "RF10",
+                  "RF11",
+                  "RF12",
+                  "RF13",
+                  "RF14",
+                  "RF15",
+                  "RF16",
+                  "LT1",
+                  "LT2",
+                  "LT3",
+                  "LT4",
+                  "LT5",
+                  "LT6",
+                  "LT7",
+                  "LT8",
+                  "RT1",
+                  "RT2",
+                  "RT3",
+                  "RT4",
+                  "RT5",
+                  "RT6",
+                  "RT7",
+                  "RT8",
+                  "MB1",
+                  "MB2",
+                  "MB3",
+                  "MB4",
+                  "MB5",
+                  "MB6",
+                  "MB7",
+                  "MB8",
+                  "MB9",
+                  "MB10",
+                  "MB11",
+                  "MB12"
+                ]
+              },
+              "activates": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "LF1",
+                  "LF2",
+                  "LF3",
+                  "LF4",
+                  "LF5",
+                  "LF6",
+                  "LF7",
+                  "LF8",
+                  "LF9",
+                  "LF10",
+                  "LF11",
+                  "LF12",
+                  "LF13",
+                  "LF14",
+                  "LF15",
+                  "LF16",
+                  "RF1",
+                  "RF2",
+                  "RF3",
+                  "RF4",
+                  "RF5",
+                  "RF6",
+                  "RF7",
+                  "RF8",
+                  "RF9",
+                  "RF10",
+                  "RF11",
+                  "RF12",
+                  "RF13",
+                  "RF14",
+                  "RF15",
+                  "RF16",
+                  "LT1",
+                  "LT2",
+                  "LT3",
+                  "LT4",
+                  "LT5",
+                  "LT6",
+                  "LT7",
+                  "LT8",
+                  "RT1",
+                  "RT2",
+                  "RT3",
+                  "RT4",
+                  "RT5",
+                  "RT6",
+                  "RT7",
+                  "RT8",
+                  "MB1",
+                  "MB2",
+                  "MB3",
+                  "MB4",
+                  "MB5",
+                  "MB6",
+                  "MB7",
+                  "MB8",
+                  "MB9",
+                  "MB10",
+                  "MB11",
+                  "MB12"
+                ]
+              }
+            },
+            "required": [
+              "physical",
+              "activates"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 60
+        },
+        "socd": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "first": {
+                "type": "string",
+                "enum": [
+                  "LF1",
+                  "LF2",
+                  "LF3",
+                  "LF4",
+                  "LF5",
+                  "LF6",
+                  "LF7",
+                  "LF8",
+                  "LF9",
+                  "LF10",
+                  "LF11",
+                  "LF12",
+                  "LF13",
+                  "LF14",
+                  "LF15",
+                  "LF16",
+                  "RF1",
+                  "RF2",
+                  "RF3",
+                  "RF4",
+                  "RF5",
+                  "RF6",
+                  "RF7",
+                  "RF8",
+                  "RF9",
+                  "RF10",
+                  "RF11",
+                  "RF12",
+                  "RF13",
+                  "RF14",
+                  "RF15",
+                  "RF16",
+                  "LT1",
+                  "LT2",
+                  "LT3",
+                  "LT4",
+                  "LT5",
+                  "LT6",
+                  "LT7",
+                  "LT8",
+                  "RT1",
+                  "RT2",
+                  "RT3",
+                  "RT4",
+                  "RT5",
+                  "RT6",
+                  "RT7",
+                  "RT8",
+                  "MB1",
+                  "MB2",
+                  "MB3",
+                  "MB4",
+                  "MB5",
+                  "MB6",
+                  "MB7",
+                  "MB8",
+                  "MB9",
+                  "MB10",
+                  "MB11",
+                  "MB12"
+                ]
+              },
+              "second": {
+                "type": "string",
+                "enum": [
+                  "LF1",
+                  "LF2",
+                  "LF3",
+                  "LF4",
+                  "LF5",
+                  "LF6",
+                  "LF7",
+                  "LF8",
+                  "LF9",
+                  "LF10",
+                  "LF11",
+                  "LF12",
+                  "LF13",
+                  "LF14",
+                  "LF15",
+                  "LF16",
+                  "RF1",
+                  "RF2",
+                  "RF3",
+                  "RF4",
+                  "RF5",
+                  "RF6",
+                  "RF7",
+                  "RF8",
+                  "RF9",
+                  "RF10",
+                  "RF11",
+                  "RF12",
+                  "RF13",
+                  "RF14",
+                  "RF15",
+                  "RF16",
+                  "LT1",
+                  "LT2",
+                  "LT3",
+                  "LT4",
+                  "LT5",
+                  "LT6",
+                  "LT7",
+                  "LT8",
+                  "RT1",
+                  "RT2",
+                  "RT3",
+                  "RT4",
+                  "RT5",
+                  "RT6",
+                  "RT7",
+                  "RT8",
+                  "MB1",
+                  "MB2",
+                  "MB3",
+                  "MB4",
+                  "MB5",
+                  "MB6",
+                  "MB7",
+                  "MB8",
+                  "MB9",
+                  "MB10",
+                  "MB11",
+                  "MB12"
+                ]
+              },
+              "policy": {
+                "type": "string",
+                "enum": [
+                  "unspecified",
+                  "neutral",
+                  "secondInputPriority",
+                  "secondInputPriorityNoReactivation",
+                  "firstPriority",
+                  "secondPriority"
+                ]
+              }
+            },
+            "required": [
+              "first",
+              "second",
+              "policy"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "mode",
+        "remaps",
+        "socd"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "enum": [
+        "LF1",
+        "LF2",
+        "LF3",
+        "LF4",
+        "LF5",
+        "LF6",
+        "LF7",
+        "LF8",
+        "LF9",
+        "LF10",
+        "LF11",
+        "LF12",
+        "LF13",
+        "LF14",
+        "LF15",
+        "LF16",
+        "RF1",
+        "RF2",
+        "RF3",
+        "RF4",
+        "RF5",
+        "RF6",
+        "RF7",
+        "RF8",
+        "RF9",
+        "RF10",
+        "RF11",
+        "RF12",
+        "RF13",
+        "RF14",
+        "RF15",
+        "RF16",
+        "LT1",
+        "LT2",
+        "LT3",
+        "LT4",
+        "LT5",
+        "LT6",
+        "LT7",
+        "LT8",
+        "RT1",
+        "RT2",
+        "RT3",
+        "RT4",
+        "RT5",
+        "RT6",
+        "RT7",
+        "RT8",
+        "MB2",
+        "MB3",
+        "MB4",
+        "MB5",
+        "MB6",
+        "MB7",
+        "MB8",
+        "MB9",
+        "MB10",
+        "MB11",
+        "MB12"
+      ]
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "asset": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "maxItems": 1,
+          "minItems": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "maxItems": 9,
+          "minItems": 9
+        }
+      ]
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "directions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "leftStickLeft",
+              "leftStickRight",
+              "leftStickDown",
+              "leftStickUp",
+              "rightStickLeft",
+              "rightStickRight",
+              "rightStickDown",
+              "rightStickUp"
+            ]
+          },
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "digital": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "buttonA",
+              "buttonB",
+              "buttonX",
+              "buttonY",
+              "buttonL",
+              "buttonR",
+              "triggerLDigital",
+              "triggerRDigital",
+              "start",
+              "select",
+              "home",
+              "capture"
+            ]
+          },
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "modifier": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "directions",
+        "digital",
+        "modifier"
+      ]
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "predicate": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "bundle": {
+          "$ref": "#/$defs/bundle"
+        }
+      },
+      "required": [
+        "predicate",
+        "priority",
+        "bundle"
+      ]
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "physical": {
+          "$ref": "#/$defs/input"
+        },
+        "base": {
+          "$ref": "#/$defs/bundle"
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          },
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "physical",
+        "base",
+        "overrides"
+      ]
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "maxItems": 2
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "maxItems": 4
+        },
+        "none": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "maxItems": 9
+        }
+      },
+      "required": [
+        "name",
+        "all",
+        "any",
+        "none"
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "leftStick",
+            "rightStick"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "asset": {
+          "$ref": "#/$defs/name"
+        },
+        "when": {
+          "$ref": "#/$defs/token"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "xSource": {
+          "enum": [
+            "neutralX",
+            "lsX",
+            "rsX"
+          ]
+        },
+        "ySource": {
+          "enum": [
+            "neutralY",
+            "lsY",
+            "rsY"
+          ]
+        },
+        "excludeModifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "requireAxes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "lsHorizontal",
+              "lsVertical",
+              "rsHorizontal",
+              "rsVertical"
+            ]
+          },
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "neutralAxes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "lsHorizontal",
+              "lsVertical",
+              "rsHorizontal",
+              "rsVertical"
+            ]
+          },
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "skipWhenDpadBypass": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target",
+        "priority",
+        "asset",
+        "when",
+        "modifiers",
+        "xSource",
+        "ySource"
+      ]
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "triggerL",
+            "triggerR"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "when": {
+          "$ref": "#/$defs/token"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "required": [
+        "target",
+        "priority",
+        "when",
+        "value"
+      ]
+    }
+  }
+}

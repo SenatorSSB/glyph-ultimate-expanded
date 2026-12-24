@@ -1,0 +1,144 @@
+[
+  {
+    "held": [
+      "RF1",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 2,
+    "digitalCardinals": 2,
+    "dpad": 0,
+    "ls": [228, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "RF1",
+      "LF3",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 1,
+    "digitalCardinals": 1,
+    "dpad": 0,
+    "ls": [28, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "RF1",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "RF1",
+      "RF2",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "RF2",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "RF2"
+    ],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "RF2",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 2,
+    "digitalCardinals": 2,
+    "dpad": 0,
+    "ls": [228, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "LF3",
+      "RF2",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "LF3",
+      "RF1",
+      "LT3"
+    ],
+    "digital": 0,
+    "cardinals": 0,
+    "digitalCardinals": 0,
+    "dpad": 0,
+    "ls": [128, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  },
+  {
+    "held": [
+      "LF3"
+    ],
+    "digital": 0,
+    "cardinals": 1,
+    "digitalCardinals": 1,
+    "dpad": 0,
+    "ls": [28, 128],
+    "rs": [128, 128],
+    "triggers": [0, 0]
+  }
+]

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="580" viewBox="0 0 1060 580" font-family="Arial, Helvetica, sans-serif">
+  <title>Match your plate to its installed starter</title>
+  <desc>Gameplay button locations for Everything, Platform Fighter, FGC and Split FGC. The menu buttons are omitted.</desc>
+  <rect width="1060" height="580" rx="20" fill="#0c1318"/>
+  <g transform="translate(10 10)">
+    <rect width="514" height="274" rx="14" fill="#17232a"/>
+    <text x="20" y="37" fill="#f3f8f8" font-size="25" font-weight="bold">Everything</text>
+    <text x="494" y="37" text-anchor="end" fill="#51efd6" font-size="23" font-weight="bold">Starter Full</text>
+    <path d="M20 53H494" stroke="#394a54"/>
+    <g fill="#364b55" stroke="#bdced3" stroke-width="2">
+      <circle cx="30.8" cy="136.8" r="14"/>
+      <circle cx="65.9" cy="115.0" r="14"/>
+      <circle cx="104.9" cy="111.3" r="14"/>
+      <circle cx="143.9" cy="129.6" r="14"/>
+      <circle cx="101.0" cy="147.8" r="14"/>
+      <circle cx="370.1" cy="129.6" r="14"/>
+      <circle cx="405.2" cy="115.0" r="14"/>
+      <circle cx="444.2" cy="118.6" r="14"/>
+      <circle cx="483.2" cy="136.8" r="14"/>
+      <circle cx="370.1" cy="93.0" r="14"/>
+      <circle cx="405.2" cy="78.4" r="14"/>
+      <circle cx="444.2" cy="82.1" r="14"/>
+      <circle cx="483.2" cy="100.3" r="14"/>
+      <circle cx="401.3" cy="155.1" r="14"/>
+      <circle cx="155.6" cy="220.8" r="14"/>
+      <circle cx="186.8" cy="242.7" r="14"/>
+      <circle cx="186.8" cy="198.9" r="14"/>
+      <circle cx="155.6" cy="177.0" r="14"/>
+      <circle cx="124.4" cy="198.9" r="14"/>
+      <circle cx="237.5" cy="213.5" r="17"/>
+      <circle cx="358.4" cy="220.8" r="14"/>
+      <circle cx="327.2" cy="242.7" r="14"/>
+      <circle cx="327.2" cy="198.9" r="14"/>
+      <circle cx="358.4" cy="177.0" r="14"/>
+      <circle cx="389.6" cy="198.9" r="14"/>
+      <circle cx="143.9" cy="93.0" r="14"/>
+      <circle cx="186.8" cy="100.3" r="14"/>
+      <circle cx="221.9" cy="122.2" r="14"/>
+      <circle cx="257.0" cy="140.5" r="14"/>
+      <circle cx="296.0" cy="122.2" r="14"/>
+      <circle cx="335.0" cy="122.2" r="14"/>
+      <circle cx="257.0" cy="104.0" r="14"/>
+      <circle cx="296.0" cy="85.8" r="14"/>
+      <circle cx="335.0" cy="85.8" r="14"/>
+      <circle cx="288.2" cy="158.8" r="14"/>
+    </g>
+  </g>
+  <g transform="translate(536 10)">
+    <rect width="514" height="274" rx="14" fill="#17232a"/>
+    <text x="20" y="37" fill="#f3f8f8" font-size="25" font-weight="bold">Platform Fighter</text>
+    <text x="494" y="37" text-anchor="end" fill="#51efd6" font-size="23" font-weight="bold">Starter Plat</text>
+    <path d="M20 53H494" stroke="#394a54"/>
+    <g fill="#364b55" stroke="#bdced3" stroke-width="2">
+      <circle cx="30.8" cy="136.8" r="14"/>
+      <circle cx="65.9" cy="115.0" r="14"/>
+      <circle cx="104.9" cy="111.3" r="14"/>
+      <circle cx="143.9" cy="129.6" r="14"/>
+      <circle cx="101.0" cy="147.8" r="14"/>
+      <circle cx="370.1" cy="129.6" r="14"/>
+      <circle cx="405.2" cy="115.0" r="14"/>
+      <circle cx="444.2" cy="118.6" r="14"/>
+      <circle cx="483.2" cy="136.8" r="14"/>
+      <circle cx="370.1" cy="93.0" r="14"/>
+      <circle cx="405.2" cy="78.4" r="14"/>
+      <circle cx="444.2" cy="82.1" r="14"/>
+      <circle cx="483.2" cy="100.3" r="14"/>
+      <circle cx="155.6" cy="220.8" r="14"/>
+      <circle cx="186.8" cy="242.7" r="14"/>
+      <circle cx="186.8" cy="198.9" r="14"/>
+      <circle cx="155.6" cy="177.0" r="14"/>
+      <circle cx="124.4" cy="198.9" r="14"/>
+      <circle cx="358.4" cy="220.8" r="14"/>
+      <circle cx="327.2" cy="242.7" r="14"/>
+      <circle cx="327.2" cy="198.9" r="14"/>
+      <circle cx="358.4" cy="177.0" r="14"/>
+      <circle cx="389.6" cy="198.9" r="14"/>
+    </g>
+  </g>
+  <g transform="translate(10 296)">
+    <rect width="514" height="274" rx="14" fill="#17232a"/>
+    <text x="20" y="37" fill="#f3f8f8" font-size="25" font-weight="bold">FGC</text>
+    <text x="494" y="37" text-anchor="end" fill="#51efd6" font-size="23" font-weight="bold">Starter FGC</text>
+    <path d="M20 53H494" stroke="#394a54"/>
+    <g fill="#364b55" stroke="#bdced3" stroke-width="2">
+      <circle cx="143.9" cy="93.0" r="14"/>
+      <circle cx="186.8" cy="100.3" r="14"/>
+      <circle cx="221.9" cy="122.2" r="14"/>
+      <circle cx="257.0" cy="140.5" r="14"/>
+      <circle cx="296.0" cy="122.2" r="14"/>
+      <circle cx="335.0" cy="122.2" r="14"/>
+      <circle cx="370.1" cy="129.6" r="14"/>
+      <circle cx="257.0" cy="104.0" r="14"/>
+      <circle cx="296.0" cy="85.8" r="14"/>
+      <circle cx="335.0" cy="85.8" r="14"/>
+      <circle cx="370.1" cy="93.0" r="14"/>
+      <circle cx="288.2" cy="158.8" r="14"/>
+      <circle cx="237.5" cy="213.5" r="17"/>
+    </g>
+  </g>
+  <g transform="translate(536 296)">
+    <rect width="514" height="274" rx="14" fill="#17232a"/>
+    <text x="20" y="37" fill="#f3f8f8" font-size="25" font-weight="bold">Split FGC</text>
+    <text x="494" y="37" text-anchor="end" fill="#51efd6" font-size="23" font-weight="bold">Starter Split</text>
+    <path d="M20 53H494" stroke="#394a54"/>
+    <g fill="#364b55" stroke="#bdced3" stroke-width="2">
+      <circle cx="65.9" cy="115.0" r="14"/>
+      <circle cx="104.9" cy="111.3" r="14"/>
+      <circle cx="143.9" cy="129.6" r="14"/>
+      <circle cx="101.0" cy="147.8" r="14"/>
+      <circle cx="370.1" cy="129.6" r="14"/>
+      <circle cx="405.2" cy="115.0" r="14"/>
+      <circle cx="444.2" cy="118.6" r="14"/>
+      <circle cx="483.2" cy="136.8" r="14"/>
+      <circle cx="370.1" cy="93.0" r="14"/>
+      <circle cx="405.2" cy="78.4" r="14"/>
+      <circle cx="444.2" cy="82.1" r="14"/>
+      <circle cx="483.2" cy="100.3" r="14"/>
+      <circle cx="401.3" cy="155.1" r="14"/>
+      <circle cx="155.6" cy="220.8" r="17"/>
+      <circle cx="358.4" cy="220.8" r="17"/>
+    </g>
+  </g>
+</svg>
