@@ -120,7 +120,7 @@ size_t initialize_backends(
     const Pinout &pinout,
     backend_config_selector_t get_backend_config_custom = get_backend_config_default,
     usb_backend_getter_t get_usb_backend_config = get_usb_backend_config_default,
-    detect_console_t detect_console = &detect_console,
+    detect_console_t detect_console = &::detect_console,
     secondary_backend_initializer_t init_secondary_backends = init_secondary_backends_default,
     primary_backend_initializer_t init_primary_backend = init_primary_backend_default
 );

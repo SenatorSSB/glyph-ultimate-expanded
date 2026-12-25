@@ -320,6 +320,7 @@ def exercise(out, binary, cfg, pkg, files, manifest):
                   result["programs"] == result["erases"] == 0, f"{name} mutated storage")
         return result
 
+    run("startup")
     reset = seed("zero", bytes(SIZE))
     fresh = boot("fresh", reset, True)
     boot("virgin", seed("ff", bytes([255]) * SIZE), True)

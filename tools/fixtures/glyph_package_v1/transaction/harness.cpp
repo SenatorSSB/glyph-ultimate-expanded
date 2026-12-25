@@ -145,10 +145,12 @@ lfs_t *CheckedStorageTestMount(){return test::mounted?&test::fs:nullptr;}
 #endif
 #if defined(GLYPH_FACTORY_PROBE)
 #include "factory.hpp"
+#include "startup.hpp"
 #endif
 int main(int argc,char **argv){using namespace test;try{
  need(argc>=2,"mode required");configure();owner_aliases();
 #if defined(GLYPH_FACTORY_PROBE)
+ if(!std::strcmp(argv[1],"startup"))return startup_test::run();
  if(!std::strcmp(argv[1],"factory-generate") && argc==3)return factory_test::generate(argv[2]);
  if(!std::strcmp(argv[1],"factory-boot") && argc==5)return factory_test::boot(argv[2],argv[3],argv[4]);
 #endif

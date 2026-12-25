@@ -17,6 +17,8 @@
 - **MB1 held while connecting USB** opens the firmware drive. Use this for installation.
 - **RT2 held while connecting USB** goes straight to Configurator for Senscope. This shortcut is available on Everything and Platform Fighter. All four plates can use the menu.
 
+If Glyph shows **No Console Detected**, turn on the console or connect the adapter, then choose **Retry**. To return to play after using Configurator, reconnect Glyph without holding RT2.
+
 ## Which file fits?
 
 Use the **Mk6 Fresh UF2** from [Glyph Releases](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases). For beta 1 the filename ends in `-fresh.uf2`. Download [Senscope](https://github.com/SenatorSSB/senscope-app/releases) separately for your computer.

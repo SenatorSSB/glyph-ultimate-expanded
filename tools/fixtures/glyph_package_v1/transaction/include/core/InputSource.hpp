@@ -1,3 +1,3 @@
 #pragma once
-struct InputState {};
+#include "core/state.hpp"
 class InputSource {};

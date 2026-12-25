@@ -151,7 +151,10 @@ class CoordinatedCdcStream final : public Stream {
             Guard guard;
             if (!guard.held) return;
             _rx_pos = 0;
-            _rx_end = tud_cdc_n_read(0, _rx_buffer, sizeof(_rx_buffer));
+            // The pinned CDC driver also tries to arm its OUT endpoint
+            // on an empty read. Wait for configuration and actual bytes.
+            _rx_end = tud_ready() && tud_cdc_n_available(0)
+                ? tud_cdc_n_read(0, _rx_buffer, sizeof(_rx_buffer)) : 0;
 #if GLYPH_CDC_TEST_COUNTERS
             _rx_fetched += _rx_end;
 #endif

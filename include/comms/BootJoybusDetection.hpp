@@ -58,7 +58,19 @@ bool Detect(Io &io) {
     }
     return false;
 }
+
+// Each silent GameCube attempt lasts 10 ms. Reuse the former N64 window
+// without releasing and reclaiming the Joybus state machine on each retry.
+template<class Io, class UsbReady>
+bool DetectGamecubeOrUsb(Io &io, UsbReady usb_ready) {
+    for (unsigned window=0; window<13; ++window) {
+        if (usb_ready()) return false;
+        if (!io.Ready()) io.Wait(100000);
+        else if (Detect<false>(io)) return true;
+    }
+    return false;
+}
 }
 
-bool detect_boot_gamecube(uint32_t pin);
+bool detect_boot_gamecube(uint32_t pin, bool (*usb_ready)());
 bool detect_boot_n64(uint32_t pin);

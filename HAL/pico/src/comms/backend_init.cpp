@@ -57,16 +57,11 @@ __attribute__((noinline)) BackendAction PrepareBackendPhase() {
     const bool committed_destination = consume_committed_mode_destination(
         watchdog_hw->scratch, watchdog_caused_reboot(), config, backend_config);
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
-    // A row override from old firmware is not a checked destination. Preserve
-    // backend-only system requests (including Configurator and retry).
-    if (!committed_destination && watchdog_hw->scratch[1]) {
-        watchdog_hw->scratch[0] = 0;
-        watchdog_hw->scratch[1] = 0;
-    }
+    const auto previous_usb = config.default_usb_backend_config;
 #endif
     if (!committed_destination) get_backend_config(backend_config, inputs, config);
 
-    // The named selector can apply watchdog scratch values to Config.
+    // A backend-only menu selection may have changed the USB route.
     if (!is_valid_usb_default_index(config)) {
         return BackendAction::Refused;
     }
@@ -74,16 +69,29 @@ __attribute__((noinline)) BackendAction PrepareBackendPhase() {
     auto &primary_backend=backend_phase.primary;primary_backend=nullptr;
 
     auto &failed_to_detect=backend_phase.failed;failed_to_detect=false;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    // A committed selection or explicit Configurator request is complete.
+    // Only an unbound startup needs to wait for a receiver.
+    if (backend_config.backend_id == COMMS_BACKEND_UNSPECIFIED) {
+#else
     const bool has_watchdog_override =
         committed_destination ||
         (watchdog_caused_reboot() && (watchdog_hw->scratch[0] > 0 || watchdog_hw->scratch[1] > 0));
 
     /* If no match found for button hold, use console/USB detection to select backend instead. */
     if (backend_config.backend_id == COMMS_BACKEND_UNSPECIFIED || (has_watchdog_override && !committed_destination)) {
+#endif
         /* Must check default USB backend here and initialize it before console detection, so that
          * we can respond correctly to device descriptor requests from host. */
         CommunicationBackendConfig usb_backend_config = CommunicationBackendConfig_init_zero;
         get_usb_backend_config(usb_backend_config, config);
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+        // An older interrupted menu boot could have saved Configurator as
+        // the USB default. Use the factory USB route for this boot only.
+        if (!profile_selection::IsUsb(usb_backend_config.backend_id))
+            usb_backend_config = backend_config_from_id(COMMS_BACKEND_XINPUT,
+                config.communication_backend_configs,config.communication_backend_configs_count);
+#endif
         init_primary_backend(
             primary_backend,
             usb_backend_config.backend_id,
@@ -112,10 +120,18 @@ __attribute__((noinline)) BackendAction PrepareBackendPhase() {
         if(detected_backend_id == COMMS_BACKEND_UNSPECIFIED) {
             failed_to_detect = true;
         }
-    }     
-    if(has_watchdog_override && watchdog_hw->scratch[0] > 0) {//probably redundant
-        failed_to_detect = false;
     }
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    // Keep the initialized USB object neutral while the display offers Retry.
+    // An absent receiver must never construct an SNES backend.
+    if (failed_to_detect) {
+        backend_phase.backend_id=COMMS_BACKEND_UNSPECIFIED;
+        backend_phase.default_mode=0;
+        return BackendAction::Ready;
+    }
+#else
+    if (has_watchdog_override && watchdog_hw->scratch[0] > 0) failed_to_detect = false;
+#endif
 
     init_primary_backend(
         primary_backend,
@@ -127,6 +143,13 @@ __attribute__((noinline)) BackendAction PrepareBackendPhase() {
         pinout
     );
 
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    if (config.default_usb_backend_config != previous_usb) {
+        backend_phase.backend_id=backend_config.backend_id;
+        backend_phase.default_mode=backend_config.default_mode_config;
+        return BackendAction::Save;
+    }
+#else
     // A checked chord transaction already saved its exact destination. The
     // one-shot scratch target only defeats held startup backend chords and
     // console autodetection; it is never an additional Config writer.
@@ -154,6 +177,7 @@ __attribute__((noinline)) BackendAction PrepareBackendPhase() {
 
     }
 
+#endif
     backend_phase.backend_id=backend_config.backend_id;backend_phase.default_mode=backend_config.default_mode_config;
     return BackendAction::Ready;
 }
@@ -332,6 +356,12 @@ backend_config_selector_t get_backend_config_default = [](
     const InputState &inputs,
     Config &config
 ) {
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    if (!profile_selection::ConsumeBackendRequest(watchdog_hw->scratch,watchdog_caused_reboot(),
+                                                   config,backend_config))
+        backend_config = backend_config_from_buttons(inputs,config.communication_backend_configs,
+                                                      config.communication_backend_configs_count);
+#else
     bool has_watchdog_override =
         watchdog_caused_reboot() && (watchdog_hw->scratch[0] > 0 || watchdog_hw->scratch[1] > 0);
     if(!has_watchdog_override) {
@@ -358,6 +388,7 @@ backend_config_selector_t get_backend_config_default = [](
             //return;
         }
     }
+#endif
 };
 
 /* Default is to get default USB backend from config. */

@@ -1,6 +1,9 @@
 #include "core/config_utils.hpp"
 
 #include "core/state.hpp"
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+#include "core/ProfileSelection.hpp"
+#endif
 #include "util/state_util.hpp"
 
 #include <config.pb.h>
@@ -12,6 +15,12 @@ CommunicationBackendConfig backend_config_from_buttons(
 ) {
     for (size_t i = 0; i < backend_configs_count; i++) {
         const CommunicationBackendConfig &backend_config = backend_configs[i];
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+        // Existing settings still include NES and SNES button bindings.
+        // Skip them without masking another held shortcut such as RT2.
+        if (backend_config.backend_id != COMMS_BACKEND_CONFIGURATOR &&
+            !profile_selection::SupportedRoute(backend_config.backend_id)) continue;
+#endif
         // Build bit mask for checking for matching button hold.
         uint64_t button_hold_mask = make_button_mask(
             backend_config.activation_binding,

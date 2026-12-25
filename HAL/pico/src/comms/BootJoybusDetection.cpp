@@ -49,9 +49,9 @@ public:
 };
 }
 
-__attribute__((noinline)) bool detect_boot_gamecube(uint32_t pin) {
+__attribute__((noinline)) bool detect_boot_gamecube(uint32_t pin, bool (*usb_ready)()) {
     BootJoybusPort io(pin);
-    return io.Ready()&&boot_joybus::Detect<false>(io);
+    return boot_joybus::DetectGamecubeOrUsb(io,usb_ready);
 }
 __attribute__((noinline)) bool detect_boot_n64(uint32_t pin) {
     BootJoybusPort io(pin);

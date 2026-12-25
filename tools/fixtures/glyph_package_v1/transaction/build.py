@@ -58,20 +58,28 @@ def build(repo,out,framework=None,nanopb=None,sanitize=True,boot_probe=False,fac
   keycodes=''.join(line for line in hid.open() if line.startswith('#define HID_KEY_'))
   (gen/'factory_base.inc').write_text(keycodes+text[text.index('const Config default_config = {'):text.index('// clang-format on')])
   flags+=['-DGLYPH_FACTORY_PROBE=1']
-  args+=['-I',str(repo/'config/factory')]
+  args+=['-I',str(repo/'config/factory'),'-I',str(repo/'lib/glyph-joybus-pio/include')]
  if sanitize:flags+=['-fsanitize=address,undefined']
  cc=os.environ.get('CC','cc');cxx=os.environ.get('CXX','c++');objects=[]
  cs=[nanopb/'pb_common.c',nanopb/'pb_decode.c',nanopb/'pb_encode.c',gen/'config.pb.c',gen/'package.pb.c',fw/'src/lfs.c',fw/'src/lfs_util.c']
  for i,src in enumerate(cs):
   obj=out/(str(i)+'-'+src.stem+'.o');run([cc,'-std=c11',*flags,*args,'-c',src,'-o',obj]);objects.append(obj)
  cpp=[here/'harness.cpp',repo/'src/core/profile_selection.cpp',repo/'HAL/pico/src/comms/ConfiguratorBackend.cpp',repo/'HAL/pico/src/core/Persistence.cpp',repo/'HAL/pico/src/core/GlyphPackageSourceReader.cpp',repo/'src/core/PackageNamespaceClassifier.cpp',repo/'src/core/PackageStorageFormat.cpp',repo/'HAL/pico/src/core/CheckedStorage.cpp',repo/'src/core/PackageStorageFence.cpp',deps/'pb_arduino.cpp',deps/'CRC32.cpp',repo/'src/modes/UltimateNativeProfile.cpp',repo/'src/core/ConfigWireValidator.cpp',repo/'src/core/config_validation.cpp',repo/'src/core/config_button_validation.cpp',repo/'src/core/config_usb_default_validation.cpp',repo/'src/core/config_rgb_target_validation.cpp',repo/'config/glyph/common/src/glyph_config_validation.cpp']
+ if factory:
+  cpp.append(repo/'src/core/config_utils.cpp')
+  run([cxx,'-std=c++17',*flags,*args,'-I',here/'cdc',here/'cdc/test.cpp','-o',out/'cdc-probe'])
+  run([out/'cdc-probe'])
  for p in cpp+cs:
   if not p.exists():raise FileNotFoundError(p)
  binary=out/'package-fault-harness';run([cxx,'-std=c++17',*flags,*args,*cpp,*objects,'-o',binary])
  files=set(cpp+cs+[version_header]) | package_admission_sources(repo)
  files.update(here.glob('*.py'))
  if factory:
-  files.update([source,hid,gen/'factory_base.inc',repo/'config/factory/StarterProfiles.inc',here/'factory.hpp'])
+  files.update([source,hid,gen/'factory_base.inc',repo/'config/factory/StarterProfiles.inc',here/'factory.hpp',
+                here/'startup.hpp',repo/'HAL/pico/src/comms/backend_init.cpp',
+                repo/'include/comms/BootJoybusDetection.hpp',gen/'extracted_backend.inc'])
+  files.update((repo/'lib/glyph-joybus-pio/include').glob('*definitions.h'))
+  files.update(p for p in (here/'cdc').rglob('*') if p.suffix in {'.cpp','.h'})
  if boot_probe:
   files.update([here/'boot_probe.hpp',gen/'extracted_boot.inc',repo/'config/glyph/common/src/config.cpp'])
  for base in [repo/'HAL/pico/src/comms',repo/'HAL/pico/include/comms',repo/'include/core',repo/'HAL/pico/include/core',schema,gen,nanopb,fw/'lib/littlefs']:

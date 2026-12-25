@@ -312,8 +312,7 @@ __attribute__((noinline)) bool PrepareBootDisplay() {
     // Create GPIO input source and use it to read button states for checking button holds.
     matrix_input.UpdateInputs(inputs);
 
-    // Manual RT2 inspection is deferred by owner. Ordinary startup and MB1
-    // firmware bootloader routing remain independent of that retired route.
+    // Sample the physical shortcuts before profile mappings become active.
 
 #ifdef GLYPH_CHECKED_OLED
     if (oled_bus.Start()) {

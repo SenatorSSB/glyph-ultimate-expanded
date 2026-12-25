@@ -162,6 +162,23 @@ Preserve the GameCube idle check in [the main loop](config/glyph/common/src/conf
 Keep storage reads off the display core. Test the saved choice after a cold
 restart on each affected connection.
 
+## Receiver startup
+
+[Backend selection](HAL/pico/src/comms/backend_init.cpp) consumes a checked
+profile destination or a one-use menu request before testing held buttons.
+Configurator leaves the USB default intact. Saved NES and SNES bindings do
+not select a backend on Mk6. Keep the physical RT2 shortcut independent of
+the profile's C-stick mapping.
+
+With no shortcut, initialize the configured USB device before probing the
+receiver. After 500 ms of USB settling, [the boot detector](include/comms/BootJoybusDetection.hpp)
+checks USB between up to 13 GameCube windows of ten 10 ms receive attempts.
+These are silence budgets measured from detection, not from power-on.
+No receiver leaves the menu on **Retry**. None of these waits belong in
+gameplay. [Configurator](HAL/pico/include/comms/CoordinatedCdcStream.hpp)
+services TinyUSB while waiting for configuration and checks FIFO occupancy
+under the existing USB mutex before reading.
+
 ## Input evaluation
 
 Trace [the backend](src/core/CommunicationBackend.cpp) into

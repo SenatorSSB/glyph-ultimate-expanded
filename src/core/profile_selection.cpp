@@ -54,6 +54,21 @@ CommunicationBackendId prepared_backend = COMMS_BACKEND_UNSPECIFIED;
 bool SupportedRoute(CommunicationBackendId backend) {
     return IsUsb(backend) || backend == COMMS_BACKEND_GAMECUBE;
 }
+bool ConsumeBackendRequest(volatile uint32_t *scratch, bool watchdog_reboot,
+                           Config &config, CommunicationBackendConfig &destination) {
+    const uint32_t index = scratch[0];
+    const bool backend_only = !scratch[1] && !scratch[2];
+    scratch[0] = scratch[1] = scratch[2] = 0;
+    if (!watchdog_reboot || !backend_only || !index ||
+        index > config.communication_backend_configs_count ||
+        index > sizeof(config.communication_backend_configs) / sizeof(CommunicationBackendConfig))
+        return false;
+    const auto &route = config.communication_backend_configs[index-1];
+    if (IsUsb(route.backend_id)) config.default_usb_backend_config = index;
+    else if (route.backend_id != COMMS_BACKEND_CONFIGURATOR) return false;
+    destination = route;
+    return true;
+}
 
 bool BoundPair(const Config &config, const ProfileStore::Entry &entry, size_t row, CommunicationBackendId backend) {
     if (!SupportedRoute(backend) || config.ultimate_profile_store_format != ProfileStore::kCompactConfigFormat ||

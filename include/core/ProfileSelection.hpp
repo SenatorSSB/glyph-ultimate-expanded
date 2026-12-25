@@ -23,6 +23,10 @@ void Prepare(const Config &, ProfileStore &, CommunicationBackendId);
 bool Prepared(size_t row);
 bool Prepared(size_t row, CommunicationBackendId backend);
 bool SupportedRoute(CommunicationBackendId backend);
+// Consume backend-only resets once. Only an explicit USB menu selection
+// can change the stored USB default. A Configurator request is temporary.
+bool ConsumeBackendRequest(volatile uint32_t *scratch, bool watchdog_reboot,
+                           Config &config, CommunicationBackendConfig &destination);
 // Only a row already bound to this record can be a normal profile destination.
 bool BoundPair(const Config &, const ProfileStore::Entry &, size_t row, CommunicationBackendId);
 // Resolve one existing, eligible boot row. Binding 0 is managed native, 1
