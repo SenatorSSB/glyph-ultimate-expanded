@@ -398,6 +398,31 @@ if(!std::strcmp(argv[1],"wire-requests")){
 #if defined(GLYPH_BOOT_PROBE)
  if(!std::strcmp(argv[1],"boot"))return boot_probe::run(argv[3]);
 #endif
+if (!std::strcmp(argv[1], "brightness")) {
+    static Config live;
+    need(persistence.LoadConfigChecked(live)==Persistence::LoadResult::Loaded &&
+         profile_store.Begin(live.ultimate_profile_store_incarnation,live.ultimate_profile_root_format),
+         "load settings");
+    const auto &row=live.game_mode_configs[0];
+    ProfileStore::Status status;
+    need(profile_store.Activate(row.ultimate_profile_id,&status,&row),"activate before save");
+    const auto *active=profile_store.ActiveNativeView();
+    need(active,"expected native profile");
+    const Bytes original(active->body,active->body+active->body_length);
+    const auto before=nor;
+    const auto level=static_cast<uint8_t>(std::stoul(argv[3]));
+    need(profile_selection::RequestBrightness(level) && !profile_selection::Request(1) &&
+         !profile_selection::RequestBrightness(level+1),"single menu request");
+    need(profile_selection::ServiceBrightness(profile_selection::Pending()) &&
+         !profile_selection::Pending() && profile_selection::BrightnessSaved(),"save brightness");
+    if (level==live.rgb_brightness) need(before==nor,"redundant brightness write");
+    need(profile_selection::Request(1) && !profile_selection::RequestBrightness(0) &&
+         !profile_selection::ServiceBrightness(profile_selection::Pending()),"selection priority");
+    profile_selection::Complete();
+    need(active==profile_store.ActiveNativeView() && live.game_mode_configs[0].ultimate_profile_id==profile_store.ActiveId() &&
+         Bytes(active->body,active->body+active->body_length)==original,"active profile changed");
+    dump_files(path("namespace.bin"));output(path("after.nor"),nor);no_handles();shutdown();return 0;
+}
 if (!std::strcmp(argv[1], "select-profile") || !std::strcmp(argv[1], "boot-selected-profile")) {
     need(argc==7,"selection NOR ID OUTDIR BACKEND EXPECTED_RESULT");
     const auto id = std::strtoul(argv[3],nullptr,10);

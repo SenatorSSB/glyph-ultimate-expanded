@@ -40,13 +40,18 @@ size_t BuildTargets(const Config &config, const ProfileStore &store,
     CommunicationBackendId backend, Target *targets, size_t capacity);
 
 // Single producer (menu/core1), single consumer (application/core0). A pending
-// ID stays occupied throughout validation/publication. Zero is never selectable.
+// request stays occupied throughout validation and publication. Zero is idle.
 bool Request(uint32_t id);
 bool Request(uint32_t id, CommunicationBackendId route);
 CommunicationBackendId RequestedBackend();
 uint32_t Pending();
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
 uint32_t GamecubeSelectionPending();
+// Shares the existing selection slot. Inspect the result only after Pending()
+// is zero. The display core never opens files or lends its live Config.
+bool RequestBrightness(uint8_t level);
+bool ServiceBrightness(uint32_t request);
+bool BrightnessSaved();
 #endif
 void Complete();
 

@@ -2,15 +2,25 @@
 #include <atomic>
 #include <cstring>
 #include "core/AuthoringManifest.hpp"
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+#include "core/ConfigWriteCandidate.hpp"
+#include "core/Persistence.hpp"
+#endif
 
 namespace profile_selection {
 namespace {
 // Loads/stores only: no ARMv6-M atomic RMW helper or second mailbox owner.
 std::atomic<uint32_t> pending_id{0};
 CommunicationBackendId requested_backend = COMMS_BACKEND_UNSPECIFIED;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+bool brightness_request=false, brightness_saved=false;
+#endif
 }
 bool Request(uint32_t id, CommunicationBackendId route) {
     if (!id || pending_id.load(std::memory_order_acquire)) return false;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    brightness_request=false;
+#endif
     requested_backend = route;
     pending_id.store(id, std::memory_order_release);
     return true;
@@ -51,6 +61,39 @@ namespace {
 uint32_t editable_rows = 0;
 CommunicationBackendId prepared_backend = COMMS_BACKEND_UNSPECIFIED;
 }
+bool RequestBrightness(uint8_t level) {
+    if (Pending()) return false;
+    brightness_request=true;
+    pending_id.store(uint32_t(level)+1,std::memory_order_release);
+    return true;
+}
+bool BrightnessSaved() { return brightness_saved; }
+
+// Core 0 only, after the same idle admission as a selection. Reload durable
+// settings so the save cannot publish unrelated live menu edits.
+static bool SaveBrightness(uint8_t level) {
+    auto &candidate=ConfigWriteCandidate();
+    if (!persistence.IsAvailable() || persistence.IsMutationFenced() ||
+        !profile_store.IsReady() || profile_store.IsReadOnlyRecovery() ||
+        profile_store.IsTransactionUncertain() || profile_store.MigrationPending() ||
+        profile_store.WholeSetActive() ||
+        persistence.LoadConfigChecked(candidate)!=Persistence::LoadResult::Loaded ||
+        candidate.ultimate_profile_store_format!=ProfileStore::kCompactConfigFormat ||
+        candidate.ultimate_profile_store_incarnation!=profile_store.Incarnation() ||
+        candidate.ultimate_profiles_count) return false;
+    if (candidate.rgb_brightness==level) return true;
+    const auto generation=persistence.ConfigGeneration(candidate);
+    candidate.rgb_brightness=level;
+    return validate_mode_destination(persistence,candidate) &&
+        persistence.SaveConfigIfGenerationMatches(candidate,generation)==Persistence::SaveResult::Saved;
+}
+bool ServiceBrightness(uint32_t request) {
+    if (!brightness_request || !request) return false;
+    brightness_saved=SaveBrightness(static_cast<uint8_t>(request-1));
+    Complete();
+    return true;
+}
+
 bool SupportedRoute(CommunicationBackendId backend) {
     return IsUsb(backend) || backend == COMMS_BACKEND_GAMECUBE;
 }

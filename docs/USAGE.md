@@ -5,6 +5,7 @@
 | Install Glyph Ultimate Expanded for the first time | [Fresh Install](#which-file-fits) |
 | Play with a different layout | [Choose a profile on Glyph](#choose-a-profile-on-glyph) |
 | Edit buttons, change the order or set a startup profile | [Download and upload in Senscope](#download-and-upload) |
+| Keep a brightness setting after reconnecting | [Save brightness](#save-brightness) |
 | Get back to playing after an interrupted upload | [Recovery](#recovery) |
 
 **Already running the beta?** You can change profiles without installing firmware again. Fresh Install erases your profiles and settings.
@@ -86,7 +87,11 @@ Use the matching Senscope beta. Open the launcher and keep its small window open
 
 A long list can slow down startup, profile switching, entering Configurator and transferring profiles. For quicker everyday use, back up the full set and keep just your regular profiles on Glyph.
 
-Check **RGB Brightness** on Glyph after using Configurator. The overall level can revert even before you upload anything. The button colours saved in each profile are separate.
+## Save brightness
+
+Open **RGB Brightness** and adjust the level with **MB2** and **MB3**. Press **MB4** between games to save it. Play can pause while **Saving brightness…** is on screen. When you see **Saved**, press **MB1** to return.
+
+For a temporary change, go back with **MB1** without saving. The overall level is separate from the button colours in each profile.
 
 ## If the update drive is missing
 

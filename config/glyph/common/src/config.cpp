@@ -260,6 +260,9 @@ __attribute__((noinline)) void persist_ordinary_chord(size_t mode_index) {
 __attribute__((noinline)) void service_profile_selection() {
     const uint32_t id = profile_selection::Pending();
     if (!id) return;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    if (profile_selection::ServiceBrightness(id)) return;
+#endif
     size_t mode_index = 0, backend_index = 0;
     const auto requested = profile_selection::RequestedBackend();
     const auto backend = requested == COMMS_BACKEND_UNSPECIFIED ? backends[0]->BackendId() : requested;

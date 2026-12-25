@@ -3,6 +3,9 @@
 #include "config/glyph/common/include/display/Font4x7Fixed.h"
 
 #include "comms/IntegratedDisplay.hpp"
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+#include "core/ProfileSelection.hpp"
+#endif
 
 RgbBrightnessMenu::RgbBrightnessMenu(Config &config) : _config(config) {}
 
@@ -41,7 +44,20 @@ void RgbBrightnessMenu::HandleControls(
     const DisplayControls &controls,
     Button button
 ) {
-    // const DisplayControls &controls = instance->_controls;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    if (profile_selection::Pending()) return;
+    _save = SaveState::Idle;
+    if (button == controls.enter) {
+        // Finish the display transfer before handing the save to core 0.
+        instance->Clear();
+        instance->_display.setCursor(2, 28);
+        instance->_display.print("Saving brightness...");
+        instance->UpdateDisplay();
+        _save = profile_selection::RequestBrightness(_config.rgb_brightness)
+            ? SaveState::Saving : SaveState::Failed;
+        return;
+    }
+#endif
     if (button == controls.down) {
         if(_config.rgb_brightness == 255) return;
         _config.rgb_brightness = RGBBackendRange(RGBuiRange(_config.rgb_brightness) + 1);
@@ -88,6 +104,13 @@ void RgbBrightnessMenu::UpdateDisplay(IntegratedDisplay *instance, Adafruit_GFX 
 
     display.setCursor(2, 11);
     display.print("RGB Brightness");
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    if (_save == SaveState::Saving && !profile_selection::Pending())
+        _save = profile_selection::BrightnessSaved() ? SaveState::Saved : SaveState::Failed;
+    display.setCursor(62, 54);
+    display.print(_save == SaveState::Saved ? "Saved" :
+                  _save == SaveState::Failed ? "Not saved" : "MB4 Save");
+#endif
 
     if(inputs.mb1) {
         display.fillRect(2, 46, 18, 18, 1);

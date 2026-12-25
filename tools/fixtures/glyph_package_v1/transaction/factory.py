@@ -282,6 +282,10 @@ def exercise_wide(out, run, cfg, pkg, image, current, boot, seed):
     check(replies[0] == plan[0][:14]+b"\4", "stale baseline accepted")
     replacement = frames(bodies,inc+1,gen+1,zlib.crc32(raw),b"\2\1\4\3")
     # The next upload must supersede a surviving verified marker.
+    run("brightness",late,30,out / "late")
+    boot("late-light",out / "late/after.nor",True,unchanged=True)
+    light_config = decode(out / "late-light/namespace.bin")["/config-v2.bin"][8:]
+    check(cfg.Config.FromString(light_config).rgb_brightness==30,"brightness with surviving marker")
     after_late = accepted("replace-late",late,replacement)
     complete = accepted("replace-full",full,replacement)
     boot("late-replaced", after_late, True, unchanged=True)
@@ -377,6 +381,22 @@ def exercise(out, binary, cfg, pkg, files, manifest):
             check(observed[key] == expected[key], "unexpected menu cut state " + name)
         run("select-profile", cut, 3, selection, cfg.COMMS_BACKEND_XINPUT, 1)
         boot("resaved", selection / "after.nor", True, unchanged=True)
+
+    # The save runs with a profile active. Check durable readback and the
+    # zero brightness value, including a repeated request with no flash wear.
+    light = out / "brightness"
+    light.mkdir(exist_ok=True)
+    source = first
+    for level in (20, 0, 0, 255):
+        run("brightness", source, level, light)
+        source = light / "after.nor"
+        boot("light-restart",source,True,unchanged=True)
+        changed = decode(out / "light-restart/namespace.bin")
+        expected = cfg.Config.FromString(files["/config-v2.bin"][8:])
+        expected.rgb_brightness = level
+        check(cfg.Config.FromString(changed["/config-v2.bin"][8:]) == expected,"brightness precision")
+        for key in files.keys() - {"/config-v2.bin","/config-v2.prev"}:
+            check(changed[key] == files[key], "brightness changed " + key)
 
     # Exercise all 16 menu destinations and the real boot-bound activation.
     for backend in manifest["backends"].values():

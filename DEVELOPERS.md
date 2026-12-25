@@ -162,6 +162,12 @@ Preserve the GameCube idle check in [the main loop](config/glyph/common/src/conf
 Keep storage reads off the display core. Test the saved choice after a cold
 restart on each affected connection.
 
+**MB4** in the brightness menu posts the level through the same single
+request slot. Core 0 reloads the durable Config, changes only `rgb_brightness`
+and checks the saved generation. The display core previews levels in RAM.
+No save runs while scrolling. Flash writes can pause reports, so keep the
+save explicit and outside gameplay.
+
 ## Receiver startup
 
 [Backend selection](HAL/pico/src/comms/backend_init.cpp) consumes a checked

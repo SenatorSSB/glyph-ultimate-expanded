@@ -16,6 +16,10 @@ class RgbBrightnessMenu : public DisplayMode {
 
   private:
     Config &_config;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    enum class SaveState : uint8_t { Idle, Saving, Saved, Failed };
+    SaveState _save = SaveState::Idle;
+#endif
 };
 
 #endif
