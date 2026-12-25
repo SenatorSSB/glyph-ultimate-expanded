@@ -1030,12 +1030,12 @@ bool OrdinaryConfigAuthorized(void *context,PackageStorageFence::WriteKind kind,
                               CheckedStorage::Operation operation,const char *path,const char *destination) {
     const auto &call=*static_cast<const PackageCallState *>(context);
     if(kind!=PackageStorageFence::WriteKind::Legacy||!call.owner||call.token!=token||call.phase!=PackageWritePhase::Config)return false;
-    if(operation==CheckedStorage::Operation::Rename)
-        return (SamePath(path,kPackageCurrent)&&SamePath(destination,kPackagePrior))||
-               (SamePath(path,kPackageStaged)&&SamePath(destination,kPackageCurrent));
-    if(operation==CheckedStorage::Operation::Remove)return SamePath(path,kPackageStaged)&&!destination;
-    return SamePath(path,kPackageStaged)&&!destination&&
-        (operation==CheckedStorage::Operation::OpenWrite||operation==CheckedStorage::Operation::Write||
+    if(operation==CheckedStorage::Operation::Remove && SamePath(path,kPackagePrior))return !destination;
+    if(!SamePath(path,package_storage::kSettingsStage))return false;
+    if(operation==CheckedStorage::Operation::Rename)return SamePath(destination,kPackageCurrent);
+    return !destination&&
+        (operation==CheckedStorage::Operation::Remove||
+         operation==CheckedStorage::Operation::OpenWrite||operation==CheckedStorage::Operation::Write||
          operation==CheckedStorage::Operation::Read||operation==CheckedStorage::Operation::Seek||
          operation==CheckedStorage::Operation::Sync||operation==CheckedStorage::Operation::Close);
 }

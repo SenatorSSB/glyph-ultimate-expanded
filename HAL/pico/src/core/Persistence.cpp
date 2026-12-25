@@ -115,7 +115,9 @@ struct PackageSaveState {
     uint64_t token=0;
     const char *temporary=save_temporary_filename;
 } package_save{};
-const char *SaveTemporaryPath() { return package_save.temporary; }
+const char *SaveTemporaryPath() {
+    return save_context.package ? package_save.temporary : package_storage::kSettingsStage;
+}
 #else
 const char *SaveTemporaryPath() { return save_temporary_filename; }
 #endif
@@ -371,7 +373,7 @@ __attribute__((noinline)) bool Persistence::PrepareSaveConfig(const Config &conf
 
 __attribute__((noinline)) bool Persistence::RemoveSaveTemporary() {
     auto &removed = save_phase.temporary.publication.operation;
-    ::new (&removed) CheckedStorage::Result(CheckedStorage::Remove(save_temporary_filename, CheckedStorage::Kind::Config));
+    ::new (&removed) CheckedStorage::Result(CheckedStorage::Remove(SaveTemporaryPath(), CheckedStorage::Kind::Config));
     if (!removed) { _mutation_fenced = removed.outcome == CheckedStorage::Outcome::Uncertain; return false; }
     return true;
 }
@@ -440,28 +442,35 @@ __attribute__((noinline)) bool Persistence::VerifyStagedConfig(Config &config) {
 
 __attribute__((noinline)) bool Persistence::RotateSavedConfig() {
     using namespace CheckedStorage;
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    // A factory baseline in .prev requires an unchanged factory Config.
+    // Retire that receipt while the verified current file is still in place.
+    auto &removed=save_phase.temporary.publication.operation;
+    ::new (&removed) Result(Remove(prior_compact_filename, Kind::Config));
+    if (removed.outcome==Outcome::Uncertain) _mutation_fenced=true;
+    return bool(removed);
+#else
     auto &current = save_phase.temporary.publication.operation;
     ::new (&current) Result(Stat(config_filename, nullptr, Kind::Config));
     if (!current && current.outcome != Outcome::NotFound) return false;
     save_phase.temporary.publication.current = bool(current);
     if (current) {
-#if !defined(GLYPH_PACKAGE_V1) || !GLYPH_PACKAGE_V1
         auto &prior_removed = save_phase.temporary.publication.operation;
         ::new (&prior_removed) Result(Remove(prior_compact_filename, Kind::Config));
         if (!prior_removed) { _mutation_fenced = prior_removed.outcome == Outcome::Uncertain; return false; }
-#endif
         auto &rotated = save_phase.temporary.publication.operation;
         ::new (&rotated) Result(Rename(config_filename, prior_compact_filename, Kind::Config));
         if (!rotated) { _mutation_fenced = rotated.outcome == Outcome::Uncertain; return false; }
     }
     return true;
+#endif
 }
 
 __attribute__((noinline)) bool Persistence::PublishStagedConfig(Config &config) {
     using namespace CheckedStorage;
     _pending_crc = save_phase.header.config_crc; _pending_size = save_phase.encoded_size;
     auto &publication = save_phase.temporary.publication.operation;
-    ::new (&publication) Result(Rename(save_temporary_filename, config_filename, Kind::Config));
+    ::new (&publication) Result(Rename(SaveTemporaryPath(), config_filename, Kind::Config));
     if (!publication) {
         if (publication.outcome == Outcome::Uncertain) {
             _mutation_fenced = true;
@@ -478,11 +487,13 @@ __attribute__((noinline)) bool Persistence::PublishStagedConfig(Config &config) 
             }
             return false;
         }
+#if !defined(GLYPH_PACKAGE_V1) || !GLYPH_PACKAGE_V1
         if (save_phase.temporary.publication.current) {
             auto &rollback = save_phase.temporary.publication.operation;
             ::new (&rollback) Result(Rename(prior_compact_filename, config_filename, Kind::Config));
             if (!rollback) _mutation_fenced = true;
         }
+#endif
         return false;
     }
     _config_generation = save_phase.header.config_crc;
@@ -514,7 +525,10 @@ bool Persistence::SaveConfig(Config &config) {
     if (!InitializeOrdinarySaveContext(this,&config)) return false;
     return FinishSaveConfig(save_context.owner->PrepareSaveConfig(*save_context.config)&&
         save_context.owner->RemoveSaveTemporary()&&StageSaveConfig()&&
-        save_context.owner->VerifyStagedConfig(*save_context.config)&&save_context.owner->RotateSavedConfig()&&
+        save_context.owner->VerifyStagedConfig(*save_context.config)&&
+        save_context.owner->RotateSavedConfig()&&
+        // Mk6 replaces current in one LittleFS rename. A power cut must
+        // never leave only a prior Config or promote an unfinished stage.
         save_context.owner->PublishStagedConfig(*save_context.config));
 }
 
@@ -1192,10 +1206,12 @@ __attribute__((noinline)) Persistence::SaveResult Persistence::FinishPackageSave
     FinishSaveConfig(saved);package_save={};
     return saved?SaveResult::Saved:SaveResult::Uncertain;
 }
-__attribute__((noinline)) Persistence::SaveResult Persistence::PublishPreparedPackageConfig() {
+__attribute__((noinline)) Persistence::SaveResult Persistence::PublishPreparedPackageConfig(PackageInstall mode) {
     if(package_save.persistence!=this)return SaveResult::Uncertain;
     return FinishPackageSave(PreparePackageSave()&&StageSaveConfig()&&VerifyPackageSave()&&
-        VerifyPackageBaseline()&&PublishPackageStaged()&&VerifyPackagePublished());
+        VerifyPackageBaseline()&&
+        (mode==PackageInstall::ReplaceWholeSet ? RotatePackageFinal() : PublishPackageStaged())&&
+        VerifyPackagePublished());
 }
 
 Config &Persistence::PackageConfigScratch() { return loaded_candidate; }

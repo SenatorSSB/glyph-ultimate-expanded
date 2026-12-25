@@ -69,7 +69,8 @@ class Persistence {
     bool PreparePackageConfig(Config &, const PackageConfigFacts &baseline,
                                    const PackageConfigFacts &expected,
                                    const void *package_owner, uint64_t token, const char *temporary = nullptr);
-    SaveResult PublishPreparedPackageConfig();
+    enum class PackageInstall { RetainPrior, ReplaceWholeSet };
+    SaveResult PublishPreparedPackageConfig(PackageInstall mode = PackageInstall::RetainPrior);
 
     bool IsConfigMutationFenced() const { return _mutation_fenced; }
     enum class ConfigSelection : uint8_t { None, Current, Prior, Legacy };

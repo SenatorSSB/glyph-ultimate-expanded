@@ -48,7 +48,7 @@ schema change. Keep Config objects and profile-sized arrays off the stack.
 
 ### Why the first filesystem write matters
 
-Opening the pending marker and removing an old file during retry can both
+Opening the marker stage and removing an old file during retry can both
 trigger LittleFS orphan repair and directory compaction. Each reviewed path
 used an estimated 1,608 bytes of foreground stack. Adding an illustrative
 408-byte interrupt allowance gave 2,016 bytes on core 0. A new local buffer,
@@ -142,10 +142,18 @@ Test a multibyte name and a profile without RGB.
 4. FINISH publishes both directory copies, control and Config, checks the
    combined state and removes the marker. Download and compare the entire
    result, including order, labels, lighting and defaults. A lost final reply
-   can follow a successful save. If the marker remains, gameplay is blocked.
-   Retry the exact set from the first item when allowed. If the original
+   can follow a successful save. On restart a remaining marker requires
+   either a verified matching successor or recovery. Retry the exact set
+   from the first item when allowed. If the original
    Config or storage is unusable, [Fresh recovery](docs/USAGE.md#recovery)
    erases settings. There is no rollback guarantee.
+
+Menu changes use a separate `/settings.stage`. Only after verifying the
+staged bytes can the writer retire an old factory receipt and replace
+`/config-v2.bin` in one LittleFS rename. A leftover stage never supplies
+startup settings. The next menu save or complete upload can discard it.
+See [interruption and restart](docs/WHOLE_SET.md#interruption) for the
+separate upload sequence.
 
 For on-controller selection, the display on core 1 posts a request. Core 0
 checks the [row and route binding](src/core/profile_selection.cpp) and

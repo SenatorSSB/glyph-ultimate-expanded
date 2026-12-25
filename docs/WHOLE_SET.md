@@ -91,18 +91,26 @@ test across these commands.
 
 ## Interruption
 
-[ProfileStore](../HAL/pico/src/core/ProfileStoreWholeSet.inc) writes and
-verifies a pending marker before replacing records. Startup blocks gameplay
-while the marker remains. The save completes after checking the new directory,
-records and Config together and removing the marker. No rollback is promised.
+[ProfileStore](../HAL/pico/src/core/ProfileStoreWholeSet.inc) stages and
+verifies the marker in `/whole-set.stage`, then renames it to
+`/whole-set.pending` before replacing any records. A cut before the rename
+leaves the previous set playable. Once replacement starts, a cut can require
+an exact retry. The original Config stays in place until the writer replaces
+it with the verified new Config in one rename. There is no library rollback.
+
+FINISH checks the complete snapshot before removing the marker. If power
+fails after Config replacement, startup can accept the new set with the
+marker still present. Both roots, control, rows, lighting and native records
+must validate together. The successor incarnation, generation, count,
+transaction token and original Config digest must match the marker.
+Startup performs no cleanup writes. A later upload replaces the stale marker.
 
 If the final reply was lost, a matching complete readback resolves the upload.
 In recovery, restart the exact same set from the first item using retry flag
 1 and three zero guards. The device checks the interrupted token, count,
 defaults, original Config and storage eligibility before permitting the retry.
-An interruption during Config rotation or unusable storage may require
-manual Fresh Install. Never retry by changing the requested set or firmware
-identity. Do not bypass recovery checks.
+A missing original Config or unusable storage may require manual Fresh
+Install. Keep the requested set and firmware identity unchanged on retry.
 
 ## Test without hardware
 

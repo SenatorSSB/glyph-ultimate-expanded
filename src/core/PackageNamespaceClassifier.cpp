@@ -466,7 +466,7 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
      !reader.WholeSetConfig(kCurrent,root.prefix) || !OwnedSet(root,kCurrent,w.current)){
    result.diagnostic="whole set incomplete or inconsistent";return;
   }
-  // On-device settings can rotate Config, but may not replace a profile.
+  // Accept a matching prior Config from an earlier settings save.
   if(w.prior.body_bytes && (w.prior.reference_token ||
       !reader.WholeSetConfig(kPrior,root.prefix) || !OwnedSet(root,kPrior,w.prior))){
    result.diagnostic="whole set prior Config inconsistent";return;
@@ -687,13 +687,38 @@ static __attribute__((noinline)) void FinishClassification(NamespaceReader &read
   if(owners.work.prior.reference_token>classified.high_token)classified.high_token=owners.work.prior.reference_token;
  }
 }
+// A cut after the final Config rename can leave a complete set and its
+// marker. Do not scan half-written roots while the original Config is still
+// installed. Only the exact successor may enter normal snapshot validation.
+static __attribute__((noinline)) bool SuccessorConfig(NamespaceReader &reader,const ClassifierOwners &owners){
+ auto *marker=owners.record;
+ if(!reader.Read(kWholeSetPending,0,marker,kPendingBytes)||!SetMarkerValid(marker))return false;
+ const auto next=Get32(marker+12)+1;
+ auto &config=owners.work.scan_config;
+ return reader.Config(kCurrent,kConfigBodyMaxBytes,config)&&config.source_valid&&config.incarnation==next;
+}
+static __attribute__((noinline)) bool CompletedUpload(NamespaceReader &reader,const ClassifierOwners &owners){
+ const auto &state=owners.work.classification;
+ const auto &root=owners.work.roots[2];
+ auto *marker=owners.record;
+ // The verified aggregate binds the record headers, including the original
+ // Config digest. A later menu save can legitimately change the defaults.
+ return state.logical==Logical::Committed&&state.floor==Floor::Supported&&!state.write_fenced&&
+        root.intent.operation==kWholeSetOperation&&
+        reader.Read(kWholeSetPending,0,marker,kPendingBytes)&&SetMarkerValid(marker)&&
+        state.incarnation==Get32(marker+12)+1&&state.generation==Get32(marker+16)+1&&
+        Count(root)==marker[20]&&Token(root)==Get64(marker+4)+marker[20]&&
+        reader.Read("/ultpkg-00000001-00000001.bin",80,owners.work.read_chunk,32)&&
+        Eq(owners.work.read_chunk,marker+28)&&!reader.ObservationFailed();
+}
 void ClassifyNamespaceInto(NamespaceReader &reader,const ClassifierOwners &owners,bool verify_pending){
  // Placement construction never materializes a 4KiB automatic temporary.
  owners.work.~ClassificationWorkspace();::new(&owners.work)ClassificationWorkspace;
  reader.BeginClassification();
  size_t extent=0;
  const auto marker=reader.MountedAndConfigured() ? reader.Extent(kWholeSetPending,extent) : Probe::Error;
- if(marker==Probe::Error || (marker==Probe::Present)!=verify_pending){
+ if(marker==Probe::Error || (verify_pending && marker!=Probe::Present) ||
+    (marker==Probe::Present && (extent!=kPendingBytes || (!verify_pending && !SuccessorConfig(reader,owners))))){
   auto &result=owners.work.classification;
   result.whole_set_interrupted=marker==Probe::Present && !reader.ObservationFailed();
   result.diagnostic="whole set marker present or unreadable";
@@ -709,6 +734,10 @@ void ClassifyNamespaceInto(NamespaceReader &reader,const ClassifierOwners &owner
  if(owners.work.run.next_phase==6)classifier.RunManagement();
  if(owners.work.run.next_phase==7)classifier.RunWholeSet();
  FinishClassification(reader,owners);
+ if(marker==Probe::Present && !CompletedUpload(reader,owners)){
+  owners.work.classification=Classification{};
+  owners.work.classification.diagnostic="whole set marker does not match installed snapshot";
+ }
  reader.EndClassification();
 }
 Classification ClassifyNamespace(NamespaceReader &reader,const ClassifierOwners &owners){

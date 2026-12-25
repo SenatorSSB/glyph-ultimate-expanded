@@ -116,14 +116,14 @@ def verify_inputs(out, cfg, pkg):
     return files, manifest
 
 
-def exercise_wide(out, run, cfg, pkg, image, current):
+def exercise_wide(out, run, cfg, pkg, image, current, boot, seed):
     """Use real Configurator frames on a synthetic 512 KiB LittleFS volume."""
     def exchange(name, source, commands, unchanged=False):
         folder = out / name
         folder.mkdir(exist_ok=True)
         packed = struct.pack("<I", len(commands)) + b"".join(struct.pack("<I", len(cmd)) + cmd for cmd in commands)
         (folder / "request").write_bytes(packed)
-        run("management-transport", source, folder / "request", folder)
+        run("management-transport", source, folder / "request", folder, snapshots=name=="full")
         wire = (folder / "responses.cobs").read_bytes()
         check(wire.endswith(b"\0") and wire.count(0) == len(commands), f"{name} reply count")
         replies = []
@@ -233,6 +233,40 @@ def exercise_wide(out, run, cfg, pkg, image, current):
     partial = accepted("cut-again",partial,retry[:10])
     recovered = accepted("retry",partial,retry)
     full = accepted("full",image,plan)
+    # A marker that has only been opened or synced is still private scratch.
+    for boundary in ["open", "sync"]:
+        name = "whole-set.stage-" + boundary
+        boot(name, full.parent / (name + ".nor"), True, unchanged=True)
+        check(decode(out / name / "namespace.bin")["/config-v2.bin"] == current["/config-v2.bin"],
+              "staged marker displaced current settings")
+
+    # The marker is authoritative until the complete Config has replaced the
+    # original. Even after the last item, retry uses the original preferences.
+    for name in ["whole-set.stage-rename", "config-v2.tmp-open", "config-v2.tmp-sync"]:
+        cut = full.parent / (name + ".nor")
+        boot(name, cut, False, unchanged=True)
+        restarted = accepted(name+"-retry", cut, retry)
+        boot(name+"-verified", restarted, True, unchanged=True)
+        check(decode(out / (name+"-verified") / "namespace.bin") == decode(full.parent / "namespace.bin"),
+              "retry changed snapshot")
+
+    # The Config rename has committed, but the reply and cleanup were lost.
+    late = full.parent / "config-v2.tmp-rename.nor"
+    boot("late", late, True, unchanged=True)
+    installed = decode(out / "late/namespace.bin")
+    marker = installed.pop("/whole-set.pending")
+    check(installed == decode(full.parent / "namespace.bin"), "premature activation")
+    for offset in (4, 12, 16, 20, 28, 60):
+        altered = bytearray(marker)
+        altered[offset] ^= 1
+        if offset != 60:
+            struct.pack_into("<I", altered, 60, zlib.crc32(altered[:60]))
+        name = f"wrong-marker-{offset}"
+        boot(name, seed(name, {**installed, "/whole-set.pending": bytes(altered)}), False, unchanged=True)
+    missing = {**installed, "/whole-set.pending": marker}
+    del missing["/ultpkg-0000001e-00000001.bin"]
+    boot("missing-last", seed("missing-last", missing), False, unchanged=True)
+
     for tested in [recovered,full]:
         check(json.loads(run("factory-boot",tested,tested.parent,-1).splitlines()[-1])["normal"], "full set restart")
         _, replies = exchange(tested.parent.name+"-read",tested,[b"\3"],True)
@@ -247,15 +281,23 @@ def exercise_wide(out, run, cfg, pkg, image, current):
     _, replies = exchange("replay",full,plan[:1],True)
     check(replies[0] == plan[0][:14]+b"\4", "stale baseline accepted")
     replacement = frames(bodies,inc+1,gen+1,zlib.crc32(raw),b"\2\1\4\3")
+    # The next upload must supersede a surviving verified marker.
+    after_late = accepted("replace-late",late,replacement)
     complete = accepted("replace-full",full,replacement)
+    boot("late-replaced", after_late, True, unchanged=True)
+    check(decode(out / "late-replaced/namespace.bin") == decode(complete.parent / "namespace.bin"),
+          "new upload after late cut")
     check(json.loads(run("factory-boot",complete,complete.parent,-1).splitlines()[-1])["normal"],"30 over 30 restart")
     return len(raw)
 
 
 def exercise(out, binary, cfg, pkg, files, manifest):
-    def run(*args):
-        return subprocess.check_output([binary, *map(str, args)], text=True, timeout=60,
-                                       env={**os.environ, "UBSAN_OPTIONS": "halt_on_error=1"})
+    def run(*args, snapshots=False):
+        env = {**os.environ, "UBSAN_OPTIONS": "halt_on_error=1"}
+        env.pop("GLYPH_TEST_SNAPSHOTS", None)
+        if snapshots:
+            env["GLYPH_TEST_SNAPSHOTS"] = "1"
+        return subprocess.check_output([binary, *map(str, args)], text=True, timeout=60, env=env)
 
     def seed(name, data):
         path = out / (name + ".nor")
@@ -317,6 +359,23 @@ def exercise(out, binary, cfg, pkg, files, manifest):
         else:
             check((restart / "after.nor").read_bytes() == image.read_bytes(), "damaged data overwritten")
             recovered += 1
+
+    # A menu selection has no upload token. Every cut must boot either
+    # the previous or the new destination without rewriting the volume.
+    selection = out / "settings-cut"
+    selection.mkdir(exist_ok=True)
+    run("select-profile", first, 2, selection, cfg.COMMS_BACKEND_XINPUT, 1, snapshots=True)
+    saved = decode(selection / "namespace.bin")
+    check(saved["/config-v2.bin"] != files["/config-v2.bin"], "unchanged menu fixture")
+    for name in ["settings.stage-open", "settings.stage-sync", "retire", "settings.stage-rename"]:
+        cut = selection / (name + ".nor")
+        boot(name, cut, True, unchanged=True)
+        observed = decode(out / name / "namespace.bin")
+        expected = saved if name.endswith("-rename") else files
+        for key in expected.keys() - {"/config-v2.prev"}:
+            check(observed[key] == expected[key], "unexpected menu cut state " + name)
+        run("select-profile", cut, 3, selection, cfg.COMMS_BACKEND_XINPUT, 1)
+        boot("resaved", selection / "after.nor", True, unchanged=True)
 
     # Exercise all 16 menu destinations and the real boot-bound activation.
     for backend in manifest["backends"].values():
@@ -383,7 +442,7 @@ def exercise(out, binary, cfg, pkg, files, manifest):
         visible = [int(x.split()[0]) for x in (case / "targets.txt").read_text().splitlines()]
         expected = ids if allowed else [3, 2, 1, 4] if backend in (1, 3) else []
         check(visible == expected, "rank and connection eligibility")
-    wide_bytes = exercise_wide(out, run, cfg, pkg, first, files)
+    wide_bytes = exercise_wide(out, run, cfg, pkg, first, files, boot, seed)
     return {"wide_bytes": wide_bytes, "fresh": fresh, "namespace_bytes": sum(map(len, files.values())),
             "namespace_sha256": digest((out / "namespace.bin").read_bytes()),
             "files": {p: len(raw) for p, raw in files.items()}, "invalid_preserved": len(invalid),

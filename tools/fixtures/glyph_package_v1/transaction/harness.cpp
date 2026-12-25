@@ -9,6 +9,7 @@
 #include <lfs.h>
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -49,6 +50,22 @@ Files files(){Files result;if(!mounted)return result;lfs_dir_t directory{};need(
 void dump_files(const std::string &filename){const auto all=files();Bytes bytes;append_word(bytes,all.size());for(const auto &item:all){append_word(bytes,item.first.size());bytes.insert(bytes.end(),item.first.begin(),item.first.end());append_word(bytes,item.second.size());bytes.insert(bytes.end(),item.second.begin(),item.second.end());}output(filename,bytes);}
 std::string quoted(const std::string &s){std::string out="\"";for(char c:s){if(c=='"'||c=='\\')out+='\\';out+=c;}return out+'"';}
 void trace(){std::ofstream out(path("trace.json"));out<<"[";bool first=true;for(const auto &e:events){if(!first)out<<",";first=false;out<<"{\"index\":"<<e.index<<",\"kind\":"<<e.kind<<",\"operation\":"<<e.operation<<",\"when\":"<<e.when<<",\"call_phase\":"<<e.call_phase<<",\"intent_phase\":"<<e.intent_phase<<",\"path\":"<<quoted(e.path)<<"}";}out<<"]\n";}
+// Save the simulated flash at publication boundaries. Reboot each copy in
+// its own process so RAM from a successful operation cannot aid recovery.
+CheckedStorage::Fault snapshot(CheckedStorage::Kind, CheckedStorage::Operation op,
+                               CheckedStorage::Phase phase, const char *name) {
+    using namespace CheckedStorage;
+    if (phase != Phase::After || !name) return Fault::None;
+    if (*name=='/') ++name;
+    const std::string file(name);
+    if (file=="settings.stage" || file=="whole-set.stage" || file=="config-v2.tmp") {
+        if (op==Operation::OpenWrite) output(path(file+"-open.nor"),nor);
+        if (op==Operation::Sync) output(path(file+"-sync.nor"),nor);
+        if (op==Operation::Rename) output(path(file+"-rename.nor"),nor);
+    }
+    if (op==Operation::Remove && file=="config-v2.prev") output(path("retire.nor"),nor);
+    return Fault::None;
+}
 CheckedStorage::Fault hook(CheckedStorage::Kind kind,CheckedStorage::Operation operation,CheckedStorage::Phase when,const char *name){
  if(!trace_enabled||!PackageStorageFence::WriteOwner())return CheckedStorage::Fault::None;
  const auto index=events.size();events.push_back({index,unsigned(kind),unsigned(operation),unsigned(when),unsigned(package_call.phase),package_storage::Get32(initialization_owner.intent+12),name?name:""});
@@ -396,8 +413,10 @@ if (!std::strcmp(argv[1], "select-profile") || !std::strcmp(argv[1], "boot-selec
     const auto before=nor;
     if (!std::strcmp(argv[1],"select-profile")) {
         size_t mode=0,route=0;
+        if (std::getenv("GLYPH_TEST_SNAPSHOTS")) CheckedStorage::SetFaultHook(snapshot);
         auto result=profile_selection::Persist(persistence,profile_store,ConfigWriteCandidate(),backend,id,
                                                SIZE_MAX,mode,route);
+        CheckedStorage::SetFaultHook(nullptr);
         need((result==ModeDestinationResult::Saved)==expected,"checked selection disposition");
         need(expected || before==nor,"refusal made no writes");
         need(!profile_store.ActiveId(),"selection made no live activation");
@@ -573,6 +592,7 @@ if(!std::strcmp(argv[1],"transport")||!std::strcmp(argv[1],"management-transport
  InputState inputs{};ConfiguratorBackend backend(inputs,nullptr,0,saved,duplex);
  if(recovery)backend.SetRecoveryState(false,true);
  const auto before=nor;const auto p=programs,e=erases;
+ if(management && std::getenv("GLYPH_TEST_SNAPSHOTS")) CheckedStorage::SetFaultHook(snapshot);
  // Test USB adapter: a line holds one complete hex-encoded COBS frame.
  // Keep one live Configurator and the real LittleFS image until stdin closes.
  if (interactive) {

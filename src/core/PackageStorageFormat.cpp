@@ -61,6 +61,15 @@ void Put16(uint8_t *p, uint16_t value) { p[0] = value; p[1] = value >> 8; }
 void Put32(uint8_t *p, uint32_t value) { for (unsigned i = 0; i < 4; ++i) p[i] = value >> (8 * i); }
 void Put64(uint8_t *p, uint64_t value) { for (unsigned i = 0; i < 8; ++i) p[i] = value >> (8 * i); }
 uint32_t Crc32(const uint8_t *p, size_t n) { return ~CrcFeed(~0u, p, n); }
+
+bool SetMarkerValid(const uint8_t p[kPendingBytes]) {
+    if (std::memcmp(p,"GS01",4) || Get32(p+60)!=Crc32(p,60) ||
+        !Get64(p+4) || Get64(p+4)>kMaxSetToken || !Get32(p+12) || !Get32(p+16) ||
+        Get32(p+12)==UINT32_MAX || Get32(p+16)==UINT32_MAX ||
+        !p[20] || p[20]>30 || p[25] || p[26] || p[27]) return false;
+    for (unsigned i=0; i<4; ++i) if (p[21+i]>p[20]) return false;
+    return true;
+}
 uint32_t RootCrc(const RootView &r) {
     return ~CrcFeed(CrcFeed(~0u, r.prefix, kRootPrefixBytes), r.intent, kIntentBytes);
 }

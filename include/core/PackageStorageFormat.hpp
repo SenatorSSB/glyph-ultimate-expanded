@@ -13,7 +13,13 @@ constexpr size_t kControlBytes = 4436;
 constexpr size_t kRecordHeaderBytes = 128;
 constexpr size_t kLegacyRecordMaxBytes = 3469;
 constexpr size_t kRecordMaxBytes = 3840;
+// These two scratch files never participate in a published snapshot.
+constexpr const char *kSettingsStage = "/settings.stage";
+constexpr const char *kMarkerStage = "/whole-set.stage";
 constexpr const char *kWholeSetPending = "/whole-set.pending";
+constexpr size_t kPendingBytes = 64;
+constexpr uint64_t kMaxSetToken = uint64_t{1} << 62; // masked 62-bit digest prefix plus one
+bool SetMarkerValid(const uint8_t marker[kPendingBytes]);
 constexpr uint32_t kWholeSetOperation = 23; // internal persisted snapshot discriminator
 // Managed canonical protobuf body. 30 editable ABI3 pairs need at most
 // 30*(425+614)+314 bytes including global fields. Use the smallest whole

@@ -1,11 +1,13 @@
 // Complete ABI3 replacement only. This file shares the synchronous core-0
 // scratch owners of ProfileStore.cpp. No profile, Config, or file handle is
 // kept on the call stack between frames. The marker is the boot interlock.
-// No rollback: ordinary startup is denied until the last checked removal.
+// Config replacement is the commit point. A marker surviving that rename
+// requires a complete, matching installed set before ordinary startup.
 namespace {
 using package_storage::kWholeSetPending;
-constexpr size_t kPendingBytes = 64;
-constexpr uint64_t kMaxSetToken = uint64_t{1}<<62; // masked 62-bit digest prefix plus one
+using package_storage::kMarkerStage;
+using package_storage::kPendingBytes;
+using package_storage::kMaxSetToken;
 constexpr CommunicationBackendId kSetRoutes[] = {
     COMMS_BACKEND_DINPUT, COMMS_BACKEND_XINPUT,
     COMMS_BACKEND_GAMECUBE, COMMS_BACKEND_NINTENDO_SWITCH
@@ -27,8 +29,12 @@ bool WholeWriteAuthorized(void *context, PackageStorageFence::WriteKind kind, ui
     using Writer = PackageStorageFence::WriteKind;
     if (context!=&upload || kind!=Writer::WholeSet || !token || token!=upload.token || !upload.active)
         return false;
-    if (upload.access==SetAccess::Publication)
+    if (upload.access==SetAccess::Publication) {
+        if (op==Op::Rename && SamePath(path,kPackageCurrent)) return false;
         return PackageWriteAuthorized(&package_call,Writer::Package,token,op,path,destination);
+    }
+    if (upload.access==SetAccess::Marker && op==Op::Rename)
+        return SamePath(path,kMarkerStage) && SamePath(destination,kWholeSetPending);
     if (!upload.path || !path || destination || std::strcmp(path,upload.path)) return false;
     if (upload.access==SetAccess::Remove) return op==Op::Remove;
     if (upload.access!=SetAccess::Record && upload.access!=SetAccess::Marker) return false;
@@ -65,7 +71,8 @@ __attribute__((noinline)) bool SaveWholeRecord() {
 bool CheckWholeName(void *, const CheckedStorage::Entry &object) {
     if (object.directory) return false;
     const char *name=object.name;
-    for (auto path : {kWholeSetPending,kPackageCurrent,kPackagePrior,kPackageStaged,
+    for (auto path : {package_storage::kSettingsStage,kMarkerStage,
+                      kWholeSetPending,kPackageCurrent,kPackagePrior,kPackageStaged,
                       kControl,kControlTemp,"/ultimate-v2-0.bin","/ultimate-v2-1.bin",
                       "/ultimate-v2-0.tmp","/ultimate-v2-1.tmp"})
         if (SamePath(path,name)) return true;
@@ -99,13 +106,14 @@ void EncodeSetMarker(uint8_t *out, uint32_t incarnation) {
     Put32(out+60,Crc32(out,60));
 }
 
-__attribute__((noinline)) bool VerifySetMarker() {
-    return CheckedStorage::ReadFile(kWholeSetPending,publication_readback,kPendingBytes,Kind::Root) &&
+__attribute__((noinline)) bool VerifySetMarker(const char *path=kWholeSetPending) {
+    return CheckedStorage::ReadFile(path,publication_readback,kPendingBytes,Kind::Root) &&
         !std::memcmp(prepared_record.record,publication_readback,kPendingBytes);
 }
 
 __attribute__((noinline)) bool TrimWholeSet() {
-    if (!RemoveWholeObject(kPackagePrior,Kind::Config) ||
+    if (!RemoveWholeObject(package_storage::kSettingsStage,Kind::Config) ||
+        !RemoveWholeObject(kPackagePrior,Kind::Config) ||
         !RemoveWholeObject(kPackageStaged,Kind::Config)) return false;
     for (uint32_t id=upload.count+1; id<=30; ++id) {
         if (!RecordPath(prepared_record.path,sizeof(prepared_record.path),id,1,false) ||
@@ -122,11 +130,7 @@ __attribute__((noinline)) bool ReadSetRetry(WholeUpload &saved) {
         persistence.IsConfigMutationFenced()) return false;
     auto *p=prepared_record.record;
     if (!CheckedStorage::ReadFile(kWholeSetPending,p,kPendingBytes,Kind::Root) ||
-        std::memcmp(p,"GS01",4) || Get32(p+60)!=Crc32(p,60) ||
-        !Get64(p+4) || Get64(p+4)>kMaxSetToken || !Get32(p+12) || !Get32(p+16) ||
-        Get32(p+12)==UINT32_MAX || Get32(p+16)==UINT32_MAX ||
-        !p[20] || p[20]>30 || p[25] || p[26] || p[27]) return false;
-    for (unsigned i=0; i<4; ++i) if (p[21+i]>p[20]) return false;
+        !package_storage::SetMarkerValid(p)) return false;
     saved.token=Get64(p+4); saved.generation=Get32(p+16); saved.count=p[20];
     std::memcpy(saved.defaults,p+21,4);
     bool valid=false;
@@ -235,7 +239,7 @@ __attribute__((noinline)) ProfileStore::Status ProfileStore::PrepareWholeSet(
     _package_visible=false; _management_snapshot_readable=false;
     if (!_recovery_only) {
         EncodeSetMarker(prepared_record.record,_next->incarnation-1);
-        upload.access=SetAccess::Marker; upload.path=kWholeSetPending;
+        upload.access=SetAccess::Marker; upload.path=kMarkerStage;
     }
     return Status::Ok;
 }
@@ -247,7 +251,9 @@ ProfileStore::Status ProfileStore::BeginWholeSet(uint8_t count, const uint8_t de
     // orphaned metadata. No other write until the synced marker is readable.
     if (!_recovery_only) {
         ::new (&publication_result) Result(package_call.storage->CheckedWrite(
-            kWholeSetPending,prepared_record.record,kPendingBytes,Kind::Root));
+            kMarkerStage,prepared_record.record,kPendingBytes,Kind::Root));
+        if (!publication_result || !VerifySetMarker(kMarkerStage)) return FailWholeSet(Status::IoFailure);
+        ::new (&publication_result) Result(CheckedStorage::Rename(kMarkerStage,kWholeSetPending,Kind::Root));
         upload.access=SetAccess::None; upload.path=nullptr;
         if (!publication_result || !VerifySetMarker()) return FailWholeSet(Status::IoFailure);
     }
@@ -369,8 +375,8 @@ __attribute__((noinline)) bool PublishWholeConfig() {
     package_call.phase=PackageWritePhase::Config;
     return persistence.PreparePackageConfig(ConfigWriteCandidate(),upload.baseline,upload.installed,
             package_call.owner,upload.token) &&
-        persistence.PublishPreparedPackageConfig()==Persistence::SaveResult::Saved &&
-        RemoveWholeObject(kPackagePrior,Kind::Config);
+        persistence.PublishPreparedPackageConfig(Persistence::PackageInstall::ReplaceWholeSet)==
+            Persistence::SaveResult::Saved;
 }
 
 __attribute__((noinline)) bool CheckWholePublication(ProfileStore &store,
