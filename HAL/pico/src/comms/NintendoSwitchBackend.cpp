@@ -147,11 +147,7 @@ void NintendoSwitchBackend::SendReport() {
     _report.home = _outputs.home;
     _report.capture = _outputs.capture;
 
-    // Analog outputs
-    _report.lx = (_outputs.leftStickX - 128) * 1.25 + 128;
-    _report.ly = 255 - ((_outputs.leftStickY - 128) * 1.25 + 128);
-    _report.rx = (_outputs.rightStickX - 128) * 1.25 + 128;
-    _report.ry = 255 - ((_outputs.rightStickY - 128) * 1.25 + 128);
+    switch_report::SetSticks(_report, _outputs);
 
     // D-pad Hat Switch
     _report.hat =

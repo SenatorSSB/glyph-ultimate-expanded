@@ -35,6 +35,8 @@ def load_probe(out):
         ROOT/'src/modes/UltimateNativeProfile.cpp', ROOT/'src/modes/UltimateNativeEvaluator.cpp',
         ROOT/'src/core/ControllerMode.cpp', ROOT/'src/core/InputMode.cpp', ROOT/'src/core/socd.cpp', *objects, '-o', library)
     probe = ctypes.CDLL(str(library))
+    probe.switch_sticks.argtypes = [PTR, PTR]
+    probe.switch_sticks.restype = None
     probe.axis_step.argtypes = [B, B, B]
     probe.axis_step.restype = ctypes.c_uint16
     probe.admits.argtypes = [PTR, ctypes.c_uint, PTR, ctypes.c_uint, ctypes.c_uint, PTR]
@@ -79,6 +81,24 @@ class RoutedHost(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
         cls.probe = load_probe(Path(cls.temp.name))
+    def test_switch_report_sticks(self):
+        # Reference the original expressions before narrowing. Vary one
+        # channel at a time so axis swaps and unintended coupling also fail.
+        for channel in range(4):
+            observed = []
+            for value in range(256):
+                inputs = [128] * 4
+                inputs[channel] = value
+                wire = (B * 8)()
+                self.probe.switch_sticks(cbytes(bytes(inputs)), wire)
+                analog = (value - 128) * 1.25 + 128
+                encoded = int(255 - analog if channel % 2 else analog)
+                expected = [128, 127, 128, 127]
+                expected[channel] = min(255, max(0, encoded))
+                self.assertEqual(bytes(wire), bytes([4, 0, 8, *expected, 0]), (channel, value))
+                observed.append(wire[3 + channel])
+            self.assertEqual(observed, sorted(observed, reverse=bool(channel % 2)))
+
     def test_exhaustive_kernel(self):
         transitions = []
         for policy in range(6):

@@ -1,8 +1,20 @@
 // Host boundary for decoder agreement and independent construction of the minimum ABI3 fixture.
 #include "modes/UltimateNativeProfile.hpp"
+#include "comms/NintendoSwitchBackend.hpp"
 #include "modes/UltimateRoutedAxis.hpp"
 #include <algorithm>
 #include <cstring>
+
+extern "C" void switch_sticks(const uint8_t *input, uint8_t *wire) {
+    OutputState output{};
+    output.leftStickX=input[0]; output.leftStickY=input[1];
+    output.rightStickX=input[2]; output.rightStickY=input[3];
+    switch_gamepad_report_t report{};
+    report.a=true;
+    report.hat=SWITCH_HAT_CENTERED;
+    switch_report::SetSticks(report,output);
+    std::memcpy(wire,&report,sizeof(report));
+}
 
 extern "C" uint16_t axis_step(uint8_t policy, uint8_t state, uint8_t aggregate) {
     auto r = ultimate_routed::Step(static_cast<ultimate_routed::Policy>(policy), {state}, aggregate);

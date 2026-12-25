@@ -204,6 +204,18 @@ the [chronological fixtures](tools/fixtures/ultimate_abi3/README.md).
 Keep generic SOCD pairs empty for ABI3. The native axis policies handle
 conflicts after contributions are combined.
 
+### Switch USB coordinates
+
+[Switch report encoding](HAL/pico/include/comms/NintendoSwitchBackend.hpp)
+scales each signed offset by 5/4 with integer arithmetic. X starts at 128
+and Y at 127 with the sign reversed. Clamp the final report to 0–255 before
+narrowing. For example, X +103 sends 255. Larger values on that axis can
+share the same endpoint. Keep the profile offsets intact for other receivers.
+[The axis tests](tools/test_glyph_axes.py) cover all 256 inputs on all four
+channels. This establishes the report bytes, not the game's conversion.
+
+### Lighting
+
 For lighting changes, exercise a long gap between reports at maximum speed.
 At 13 ms and speed 255 the hue increment can reach 265.2. The
 [renderer](HAL/pico/include/comms/NeoPixelBackend.hpp) truncates to a wide

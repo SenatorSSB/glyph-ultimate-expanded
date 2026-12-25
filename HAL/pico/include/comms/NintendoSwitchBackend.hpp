@@ -39,6 +39,24 @@ typedef struct __attribute__((packed, aligned(1))) {
     uint8_t ry;
     uint8_t reserved1;
 } switch_gamepad_report_t;
+static_assert(sizeof(switch_gamepad_report_t) == 8, "Switch HID report must be eight bytes");
+
+namespace switch_report {
+// Keep the Beta 1 scale and truncate only after applying the center and
+// Y inversion. In quarter units the full input range fits in a signed int.
+constexpr uint8_t Axis(uint8_t input, bool vertical) {
+    const int offset = (int(input) - 128) * 5;
+    const int quarters = vertical ? 4 * 127 - offset : 4 * 128 + offset;
+    return quarters <= 0 ? 0 : quarters >= 4 * 255 ? 255 : uint8_t(quarters >> 2);
+}
+
+inline void SetSticks(switch_gamepad_report_t &report, const OutputState &output) {
+    report.lx = Axis(output.leftStickX, false);
+    report.ly = Axis(output.leftStickY, true);
+    report.rx = Axis(output.rightStickX, false);
+    report.ry = Axis(output.rightStickY, true);
+}
+} // namespace switch_report
 
 class NintendoSwitchBackend : public CommunicationBackend {
   public:
