@@ -168,6 +168,23 @@ and checks the saved generation. The display core previews levels in RAM.
 No save runs while scrolling. Flash writes can pause reports, so keep the
 save explicit and outside gameplay.
 
+## Startup validation
+
+For managed profiles, [BeginManagedBoot](HAL/pico/src/core/ProfileStorePackage.inc)
+checks the loaded Config digest against the current file while it still owns
+the directory validation workspace. A mismatch enters recovery. A later
+receipt check, menu save or upload makes its own observation. Keep Config
+reuse within one read-only classification of the same file and enforce the
+caller's size limit. The store timing now includes the managed receipt check.
+
+[Scan](src/core/PackageNamespaceClassifier.cpp) reads every file, including
+unknown files, and keeps the header from the first chunk. Only a whole set
+with exactly the expected filenames in order can skip the second membership
+walk. Every profile still needs its own record, hash and native validation.
+Count lighting references separately for the current and prior Config.
+The [factory tests](tools/fixtures/glyph_package_v1/transaction/factory.py)
+exercise the full library, a mismatched live Config and a late read failure.
+
 ## Receiver startup
 
 [Backend selection](HAL/pico/src/comms/backend_init.cpp) consumes a checked
@@ -178,9 +195,12 @@ the profile's C-stick mapping.
 
 With no shortcut, initialize the configured USB device before probing the
 receiver. After 500 ms of USB settling, [the boot detector](include/comms/BootJoybusDetection.hpp)
-checks USB between up to 13 GameCube windows of ten 10 ms receive attempts.
-These are silence budgets measured from detection, not from power-on.
-No receiver leaves the menu on **Retry**. None of these waits belong in
+checks USB between GameCube windows of ten 10 ms receive attempts. The first
+successful detection ends the search. On silence, allow 13 windows and
+continue until timer uptime reaches 2.6 seconds if startup was short.
+The cap of 26 windows bounds retries even when noise consumes attempts
+early. With no receiver, a short boot can spend up to about 0.8 seconds
+longer looking before showing **Retry**. None of these waits belong in
 gameplay. [Configurator](HAL/pico/include/comms/CoordinatedCdcStream.hpp)
 services TinyUSB while waiting for configuration and checks FIFO occupancy
 under the existing USB mutex before reading.

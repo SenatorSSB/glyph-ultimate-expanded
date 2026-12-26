@@ -277,6 +277,10 @@ if(!std::strcmp(argv[1],"wire-requests")){
   need(files()==all,"seed exact namespace");no_handles();output(argv[3],nor);shutdown();return 0;
  }
  need(argc>=5,"execute|inspect NOR REQUESTS OUTDIR");output_dir=argv[4];mount_image(argv[2]);need(persistence.SetValidator(validate_glyph_config),"configured actual source validator");
+#if defined(GLYPH_FACTORY_PROBE)
+ if(!std::strcmp(argv[1],"managed-boot-check"))
+    return factory_test::managed_boot_check(!std::strcmp(argv[3],"fail-tail"));
+#endif
  if(!std::strcmp(argv[1],"config-load-outcome")){
   const auto before=nor;const auto p=programs,e=erases;
   Config saved=Config_init_default;const auto result=persistence.LoadConfigChecked(saved);

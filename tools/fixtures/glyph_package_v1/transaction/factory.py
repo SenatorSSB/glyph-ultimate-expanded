@@ -266,9 +266,20 @@ def exercise_wide(out, run, cfg, pkg, image, current, boot, seed):
     missing = {**installed, "/whole-set.pending": marker}
     del missing["/ultpkg-0000001e-00000001.bin"]
     boot("missing-last", seed("missing-last", missing), False, unchanged=True)
+    last = "/ultpkg-0000001e-00000001.bin"
+    extra = {**installed, "/ultpkg-0000001f-00000001.bin": installed[last]}
+    boot("unexpected-record", seed("unexpected-record", extra), False, unchanged=True)
+    # Keep a valid wrapper and CRC so a duplicate palette fails semantic checks.
+    config = cfg.Config.FromString(installed["/config-v2.bin"][8:])
+    config.game_mode_configs[0].rgb_config = 30
+    data = config.SerializeToString(deterministic=True)
+    duplicate = {**installed, "/config-v2.bin": struct.pack("<II", len(data), zlib.crc32(data)) + data}
+    boot("shared-palette", seed("shared-palette", duplicate), False, unchanged=True)
+    run("managed-boot-check", full, "wrong-live", out)
 
     for tested in [recovered,full]:
-        check(json.loads(run("factory-boot",tested,tested.parent,-1).splitlines()[-1])["normal"], "full set restart")
+        restart = json.loads(run("factory-boot",tested,tested.parent,-1).splitlines()[-1])
+        check(restart["normal"] and restart["observations"] == 1, "single full set boot observation")
         _, replies = exchange(tested.parent.name+"-read",tested,[b"\3"],True)
         check(replies[0][0] == 4 and 16384 < len(replies[0])-1 <= 32504,"wide readback")
         raw = replies[0][1:]
@@ -332,7 +343,9 @@ def exercise(out, binary, cfg, pkg, files, manifest):
     for case in ["fresh", "virgin", "empty"]:
         check(decode(out / case / "namespace.bin") == files, "incomplete startup " + case)
     first = out / "fresh/after.nor"
-    boot("reboot", first, True, unchanged=True)
+    check(boot("reboot", first, True, unchanged=True)["observations"] == 1, "single factory observation")
+    mixed = seed("extra", {**files, "/extra.bin": bytes(4129)})
+    run("managed-boot-check", mixed, "fail-tail", out)
 
     # Failed format/mount, damaged data and unrelated files may not trigger a reset.
     bad = files["/config-v2.bin"][:-1] + bytes([files["/config-v2.bin"][-1] ^ 1])

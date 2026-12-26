@@ -107,6 +107,34 @@ struct Filesystem {
     bool format() { return lfs_format(&fs, &cfg) == 0; }
     bool begin() { return mounted = lfs_mount(&fs, &cfg) == 0; }
 };
+// A loaded Config and the mounted namespace are independent boot inputs.
+// Check the receipt against the caller's copy, even with matching IDs.
+int managed_boot_check(bool fail_tail) {
+    using namespace CheckedStorage;
+    static Config loaded;
+    const auto before = nor;
+    need(persistence.LoadConfigChecked(loaded)==Persistence::LoadResult::Loaded &&
+         profile_store.BeginManagedBoot(loaded), "healthy managed boot");
+    if (fail_tail) {
+        static unsigned chunks = 0;
+        SetFaultHook([](Kind, Operation op, Phase phase, const char *name) {
+            if (phase==Phase::Before && op==Operation::Read && name &&
+                !std::strcmp(name,"/extra.bin") && ++chunks==2) return Fault::Fail;
+            return Fault::None;
+        });
+        need(!profile_store.BeginManagedBoot(loaded) && chunks==2, "late read failure must block boot");
+        SetFaultHook(nullptr);
+    } else {
+        loaded.rgb_brightness = loaded.rgb_brightness==10 ? 11 : 10;
+        need(!profile_store.BeginManagedBoot(loaded) && !profile_store.IsReady(),
+             "live Config digest mismatch must block boot");
+    }
+    need(nor==before && !programs && !erases, "managed checks never write");
+    no_handles();
+    shutdown();
+    return 0;
+}
+
 int boot(const char *input_file, const char *out, const char *cut_index) {
     output_dir = out;
     nor = input(input_file);
@@ -118,7 +146,13 @@ int boot(const char *input_file, const char *out, const char *cut_index) {
     glyph_factory::Mount(mount, nor.data(), nor.size());
     target = std::strtoull(cut_index, nullptr, 10);
     trace_enabled = true;
-    CheckedStorage::SetFaultHook(hook);
+    static unsigned observations = 0;
+    CheckedStorage::SetFaultHook([](CheckedStorage::Kind kind, CheckedStorage::Operation op,
+                                    CheckedStorage::Phase phase, const char *name) {
+        if (phase==CheckedStorage::Phase::Before && op==CheckedStorage::Operation::Stat &&
+            name && !std::strcmp(name,package_storage::kWholeSetPending)) ++observations;
+        return hook(kind,op,phase,name);
+    });
     boot_probe::config = default_config;
     boot_probe::setup();
     CheckedStorage::SetFaultHook(nullptr);
@@ -134,6 +168,7 @@ int boot(const char *input_file, const char *out, const char *cut_index) {
     if (mounted) need(bool(CheckedStorage::Capacity(geometry)), "capacity observation");
     std::cout << "{\"normal\":" << normal << ",\"used_bytes\":" << geometry.used_bytes
               << ",\"free_bytes\":" << geometry.free_bytes
+              << ",\"observations\":" << observations
               << ",\"events\":" << events.size() << ",\"programs\":" << programs
               << ",\"erases\":" << erases << "}\n";
     dump_files(path("namespace.bin"));
