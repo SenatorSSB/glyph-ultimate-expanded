@@ -469,7 +469,16 @@ void setup() {
     const uint32_t expected_incarnation = config.ultimate_profile_store_format == ProfileStore::kCompactConfigFormat
         ? config.ultimate_profile_store_incarnation : 0;
     show_boot_stage(boot_diagnostics::Stage::StoreBegin);
-    if (!profile_store.Begin(expected_incarnation, config.ultimate_profile_root_format) || profile_store.IsReadOnlyRecovery()) {
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    const bool managed = config.ultimate_profile_store_format == ProfileStore::kCompactConfigFormat &&
+                         config.ultimate_profile_root_format == 3;
+    const bool opened = managed ? profile_store.BeginManagedBoot(config) :
+                                  profile_store.Begin(expected_incarnation, config.ultimate_profile_root_format);
+#else
+    constexpr bool managed = false;
+    const bool opened = profile_store.Begin(expected_incarnation, config.ultimate_profile_root_format);
+#endif
+    if (!opened || profile_store.IsReadOnlyRecovery()) {
         enter_recovery_configurator();
         return;
     }
@@ -478,7 +487,7 @@ void setup() {
     if (config.ultimate_profile_store_format == ProfileStore::kCompactConfigFormat) {
         // A completed v1 store upgrade adds only the authenticated migration
         // provenance field; stable references and all user Config fields remain.
-        if (!profile_store.ValidateCompactReceipt(config)) {
+        if (!managed && !profile_store.ValidateCompactReceipt(config)) {
             Config &compact = ConfigWriteCandidate();
             compact = config;
             if (profile_store.MigrationPending() || !profile_store.PrepareCompact(compact) ||

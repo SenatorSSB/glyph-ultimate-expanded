@@ -685,6 +685,8 @@ namespace {
 ProfileStore::ProfileStore(ProfileStoreStorage *s) : _storage(s) {}
 
 __attribute__((noinline)) void ProfileStore::PrepareBeginState(uint32_t expected, uint32_t required_root_format, bool recovery) {
+    static MountedStorage storage;
+    if (!_storage) _storage = &storage;
     Directory *work = Workspace();
     _directory = &work[0];
     _next = &work[1];
@@ -707,8 +709,6 @@ __attribute__((noinline)) void ProfileStore::PrepareBeginState(uint32_t expected
 }
 
 bool ProfileStore::Begin(uint32_t expected, uint32_t required_root_format) {
-    static MountedStorage storage;
-    if (!_storage) _storage = &storage;
     PrepareBeginState(expected, required_root_format, false);
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
     return BeginPackageObservation(false);
@@ -716,9 +716,15 @@ bool ProfileStore::Begin(uint32_t expected, uint32_t required_root_format) {
     return ExecuteBootstrap(PrepareBootstrap(false));
 }
 
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+bool ProfileStore::BeginManagedBoot(const Config &loaded) {
+    PrepareBeginState(loaded.ultimate_profile_store_incarnation, loaded.ultimate_profile_root_format, false);
+    return loaded.ultimate_profile_store_format == kCompactConfigFormat &&
+           loaded.ultimate_profile_root_format == 3 && BeginPackageObservation(false, &loaded);
+}
+#endif
+
 bool ProfileStore::BeginRecovery(uint32_t expected, uint32_t required_root_format) {
-    static MountedStorage storage;
-    if (!_storage) _storage = &storage;
     PrepareBeginState(expected, required_root_format, true);
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
     return BeginPackageObservation(true);

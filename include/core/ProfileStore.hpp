@@ -71,6 +71,9 @@ class ProfileStore {
     using TransactionIdentity = ProfileStoreTransactionIdentity;
     bool BeginRecovery(uint32_t expected_incarnation = 0, uint32_t required_root_format = 0);
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+    // Validate the loaded managed Config against the same observation that
+    // opens its directory. No receipt or storage state is cached for later.
+    bool BeginManagedBoot(const Config &loaded);
     // Synchronous protocol3 owner boundary. The complete implementation must
     // clear body/native callbacks before returning; this declaration adds no
     // handler, admission, persistence or retry behavior.
@@ -233,7 +236,7 @@ class ProfileStore {
     bool _startup_refused = false;
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
     friend class GlyphPackageSourceReader;
-    bool BeginPackageObservation(bool recovery);
+    bool BeginPackageObservation(bool recovery, const Config *managed_boot = nullptr);
     bool PrepareManagementTransaction(glyph_package::EnvelopePhase &, PackageResponse &);
     bool PrepareLifecycleTransaction(glyph_package::EnvelopePhase &, PackageResponse &);
     bool PreparePackageTransaction(glyph_package::EnvelopePhase &, PackageResponse &);

@@ -99,7 +99,9 @@ struct ClassificationWorkspace {
     RootFacts roots[3]{};
     ConfigFacts current{}, prior{}, scan_config{};
     NamespaceObject object{};
-    RowFacts row{}, other_row{};
+    RowFacts row{};
+    // Managed palette numbers are one-based and bounded by RootValid.
+    uint8_t palette_owners[31]{};
     Sha256 hash{}, aggregate_hash{};
     uint8_t digest[32]{}, row_sha[32]{}, rgb_sha[32]{}, record_sha[32]{}, entry_sha[32]{};
     uint8_t read_chunk[256]{};
@@ -118,6 +120,8 @@ struct ClassificationWorkspace {
     uint8_t old_record_sha[32]{}, old_wrapper_sha[32]{};
     uint64_t logical_bytes = 0;
     size_t namespace_files = 0;
+    size_t package_files = 0;
+    bool dense_names = true, temporary = false;
     bool managed_observed = false, unsupported = false, corrupt = false;
     bool management_temporary = false;
 };

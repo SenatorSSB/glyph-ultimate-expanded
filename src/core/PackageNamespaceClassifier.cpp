@@ -71,19 +71,28 @@ class Classifier {
  }
  bool Scan(){
   if(!reader.MountedAndConfigured())return Fail("mount/configuration uncertainty");
-  // Read every byte before considering future-format markers; unreadable wins.
+  // Read every byte, including unknown objects. Record markers as we go,
+  // but defer format/corruption decisions until all checked reads succeed.
   for(size_t i=0;;++i){bool eof=false;if(!reader.ObjectAt(i,w.object,eof))return false;if(eof)break;
    if(w.object.directory)return Fail("unsupported namespace directory");
    size_t observed=0;if(reader.Extent(w.object.path,observed)!=Probe::Present||observed!=w.object.bytes)return Fail("namespace/probe disagreement");
    ++w.namespace_files;if(w.logical_bytes>UINT64_MAX-w.object.bytes)return false;w.logical_bytes+=w.object.bytes;
-   // The record owner is idle during the complete readability pass. Read up
-   // to one record per open, still checking every byte (including large and
-   // unrecognized files) before considering any future-format markers.
-   for(size_t o=0;o<w.object.bytes;){size_t take=w.object.bytes-o;if(take>4128)take=4128;if(!reader.Read(w.object.path,o,owners.record,take))return Fail("probe/read uncertainty");o+=take;}
-  }
-  for(size_t i=0;i<w.namespace_files;++i){bool eof=false;if(!reader.ObjectAt(i,w.object,eof)||eof)return false;
+   // Keep the first chunk's header in the idle root buffer. A later chunk
+   // can overwrite record scratch without losing the header.
    auto *p=owners.root0;const auto n=w.object.bytes;const size_t head=n<320?n:320;
-   if(head&&!reader.Read(w.object.path,0,p,head))return false;
+   for(size_t o=0;o<n;){
+    size_t take=n-o;if(take>4128)take=4128;
+    if(!reader.Read(w.object.path,o,owners.record,take))return Fail("probe/read uncertainty");
+    if(!o)std::memcpy(p,owners.record,head);
+    o+=take;
+   }
+   w.temporary|=TempPath(w.object.path);
+   if(Starts(w.object.path,"/ultpkg-")){
+    ++w.package_files;
+    auto *expected=reinterpret_cast<char*>(w.read_chunk);
+    w.dense_names=w.dense_names && w.package_files<=30 &&
+        RecordPath(expected,32,w.package_files,1,false) && Is(expected,w.object.path);
+   }
    if(Is(w.object.path,kManagementControlTemp)||Is(w.object.path,kManagementConfigTemp)||
       Is(w.object.path,kManagementRootTemp[0])||Is(w.object.path,kManagementRootTemp[1])){
     w.management_temporary=true;
@@ -182,9 +191,7 @@ class Classifier {
   const auto p=reader.Extent(kPrior,n);if(p==Probe::Error)return false;
   return p!=Probe::Present||reader.Config(kPrior,package_storage::kConfigBodyMaxBytes,w.prior);
  }
- bool NoTemps(){
-  for(size_t i=0;i<w.namespace_files;++i){bool eof=false;if(!reader.ObjectAt(i,w.object,eof)||eof||TempPath(w.object.path))return false;}return true;
- }
+ bool NoTemps() const {return !w.temporary;}
  bool RootAppend(const RootFacts &base,const RootFacts &next,const IntentFacts &intent){
   if (ManagementOperation(intent.operation))
    return Generation(next)==intent.generation && Sequence(next)==intent.sequence &&
@@ -301,7 +308,12 @@ class Classifier {
   if((*scratch.root).format!=3||!(*scratch.config).source_valid||(*scratch.config).embedded_profiles||(*scratch.config).store_format!=1||(*scratch.config).incarnation!=Incarnation((*scratch.root))||(*scratch.config).root_format!=3||(*scratch.config).managed_format!=1||(*scratch.config).sequence!=Sequence((*scratch.root)))return false;
   for(size_t i=0;i<Count((*scratch.root));++i)if(Entry((*scratch.root),i)[53])++scratch.managed_count;
 
+  // Count every row, including unmanaged rows, once per Config. Rebuild the
+  // table when validating a prior Config under the same storage observation.
+  std::memset(w.palette_owners,0,sizeof(w.palette_owners));
   for(size_t i=0;i<(*scratch.config).rows;++i){if(!reader.Row(scratch.config_path,i,w.row))return false;
+   if(w.row.rgb>=sizeof(w.palette_owners))return false;
+   if(w.row.rgb)++w.palette_owners[w.row.rgb];
    const uint8_t *owned=nullptr;for(size_t j=0;j<Count((*scratch.root));++j)if(Entry((*scratch.root),j)[53]&&Get32(Entry((*scratch.root),j))==w.row.id)owned=Entry((*scratch.root),j);
    if(owned){if(w.row.marker!=1||unsigned(owned[54]-1)!=i)return false;++scratch.mapped;}else if(w.row.marker)return false;
   }if(scratch.mapped!=scratch.managed_count)return false;
@@ -317,8 +329,9 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
    std::memcpy(w.row_sha,w.row.sha,32);
    Hash(nullptr,0,w.rgb_sha);
    if(scratch.e[55]){
-    if(scratch.e[55]>(*scratch.config).rgbs||!reader.Rgb(scratch.config_path,scratch.e[55]-1,w.rgb_sha))return false;
-    unsigned shares=0;for(size_t j=0;j<(*scratch.config).rows;++j){if(!reader.Row(scratch.config_path,j,w.other_row))return false;if(w.other_row.rgb==scratch.e[55])++shares;}if(shares!=1)return false;
+    const unsigned palette=scratch.e[55];
+    if(palette>=sizeof(w.palette_owners)||palette>(*scratch.config).rgbs||
+       w.palette_owners[palette]!=1||!reader.Rgb(scratch.config_path,palette-1,w.rgb_sha))return false;
    }
    auto *path=reinterpret_cast<char*>(w.read_chunk);if(!RecordPath(path,32,scratch.id,Get32(scratch.e+4),false))return false;
    const bool target=retired && scratch.id==retired->id;
@@ -367,6 +380,11 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
   }
   w.aggregate_hash.Final(w.digest);if(!Eq(w.digest,(*scratch.root).prefix+264))return false;
   if(scratch.all_extra)return true;
+  // RootValid proves whole-set IDs 1..N, revision 1. Scan compared every
+  // package name to that sequence. Unordered listings still get the full
+  // membership check below, as do all other transaction types.
+  if(root.intent.operation==kWholeSetOperation && !extra_id && !retired &&
+     w.dense_names && w.package_files==scratch.managed_count)return true;
   for(size_t i=0;i<w.namespace_files;++i){bool eof=false;if(!reader.ObjectAt(i,w.object,eof)||eof)return false;if(!Starts(w.object.path,"/ultpkg-"))continue;
    bool known=false;auto *path=reinterpret_cast<char*>(w.read_chunk);
    for(size_t j=0;j<Count((*scratch.root));++j){scratch.e=Entry((*scratch.root),j);if(scratch.e[53]&&RecordPath(path,32,Get32(scratch.e),Get32(scratch.e+4),false)&&Is(path,w.object.path))known=true;}

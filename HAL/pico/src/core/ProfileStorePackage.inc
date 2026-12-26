@@ -629,7 +629,18 @@ __attribute__((noinline)) void ConstructPackageIntent(const ClassificationWorksp
     Put64(intent+388,c.high_token); Put32(intent+396,baseline_high_id);
 }
 }
-bool ProfileStore::BeginPackageObservation(bool recovery) {
+// The classifier and its reader must still be owned by this synchronous call.
+static bool MatchesManagedReceipt(const Config &config, const ProfileStore::Directory &directory,
+                                  const GlyphPackageSourceReader &reader) {
+    auto &work=PackageWorkspace();
+    const auto &state=work.classification;
+    return directory.managed_format && !state.write_fenced && state.floor==Floor::Supported &&
+        state.logical==Logical::Committed && state.incarnation==directory.incarnation &&
+        state.generation==directory.generation && HashMessage(Config_fields,&config,work.digest) &&
+        !std::memcmp(work.digest,work.current.sha,32) && !reader.ObservationFailed();
+}
+
+bool ProfileStore::BeginPackageObservation(bool recovery, const Config *managed_boot) {
     if(package_owner_live) { _startup_diagnostic="package.owner_busy"; _startup_refused=true; return false; }
     package_owner_live=true; BeginClassifierOwner();
     auto &reader=PackageReader(*this,persistence);
@@ -669,6 +680,16 @@ bool ProfileStore::BeginPackageObservation(bool recovery) {
                 DecodeDirectory(other.prefix,3908,_other,other.format==3);
             }
         } else legacy_bootstrap=classification.floor==Floor::NoManaged&&!classification.write_fenced;
+    }
+    if (managed_boot) {
+        legacy_bootstrap=false;
+        if (result && !_read_only_recovery && !MatchesManagedReceipt(*managed_boot,*_directory,reader)) {
+            _startup_refused=true;
+            _startup_diagnostic="store.receipt_mismatch";
+            _package_visible=false;
+            result=false;
+        }
+        if (_read_only_recovery) result=false;
     }
     if(!result&&!legacy_bootstrap) { _ready=false; _read_only_recovery=true; _root_invalid=true; }
     EndClassifierOwner(); package_owner_live=false;
@@ -1247,10 +1268,6 @@ bool ProfileStore::ValidateManagedCompactReceipt(const Config &config) const {
     auto &reader=PackageReader(self,persistence);
     ClassifyNamespaceInto(reader,PackageOwners());
     auto &state=PackageWorkspace().classification;SetObservedFence(state);ApplyRuntimeFence(state);
-    auto &work=PackageWorkspace();
-    const bool valid=!state.write_fenced&&state.floor==Floor::Supported&&state.logical==Logical::Committed&&
-        state.incarnation==_directory->incarnation&&state.generation==_directory->generation&&
-        HashMessage(Config_fields,&config,work.digest)&&!std::memcmp(work.digest,work.current.sha,32)&&
-        !reader.ObservationFailed();
+    const bool valid=MatchesManagedReceipt(config,*_directory,reader);
     EndClassifierOwner();package_owner_live=false;return valid;
 }
