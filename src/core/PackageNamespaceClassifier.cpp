@@ -312,8 +312,7 @@ class Classifier {
   // table when validating a prior Config under the same storage observation.
   std::memset(w.palette_owners,0,sizeof(w.palette_owners));
   for(size_t i=0;i<(*scratch.config).rows;++i){if(!reader.Row(scratch.config_path,i,w.row))return false;
-   if(w.row.rgb>=sizeof(w.palette_owners))return false;
-   if(w.row.rgb)++w.palette_owners[w.row.rgb];
+   if(w.row.rgb && w.row.rgb<sizeof(w.palette_owners))++w.palette_owners[w.row.rgb];
    const uint8_t *owned=nullptr;for(size_t j=0;j<Count((*scratch.root));++j)if(Entry((*scratch.root),j)[53]&&Get32(Entry((*scratch.root),j))==w.row.id)owned=Entry((*scratch.root),j);
    if(owned){if(w.row.marker!=1||unsigned(owned[54]-1)!=i)return false;++scratch.mapped;}else if(w.row.marker)return false;
   }if(scratch.mapped!=scratch.managed_count)return false;

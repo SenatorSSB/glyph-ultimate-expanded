@@ -294,7 +294,18 @@ __attribute__((noinline)) bool GlyphPackageSourceReader::LoadNamedConfig(
 }
 __attribute__((noinline)) bool GlyphPackageSourceReader::Config(const char *path,uint32_t maximum,package_storage::ConfigFacts &facts){
     std::memset(static_cast<void *>(&facts),0,sizeof(facts));
-    if(!LoadNamedConfig(path,maximum,facts.sha,&facts.crc,&facts.body_bytes,&facts.source_valid))return false;
+    // LoadConfigs can revisit the exact file just validated by Scan. Its
+    // smaller limit still applies. Never reuse data across classifications,
+    // a path change or a failed observation.
+    Persistence::PackageConfigFile file;
+    if(_classifying && !_failed && _materialized && maximum==package_storage::kConfigBodyMaxBytes &&
+       SelectConfig(path,file) && file==_config_file) {
+        if(_config_facts.bytes>maximum)return false;
+        std::memcpy(facts.sha,_config_facts.sha,sizeof(facts.sha));
+        facts.crc=_config_facts.crc;
+        facts.body_bytes=_config_facts.bytes;
+        facts.source_valid=_config_valid;
+    } else if(!LoadNamedConfig(path,maximum,facts.sha,&facts.crc,&facts.body_bytes,&facts.source_valid))return false;
     // Source-invalid canonical objects still expose positive future markers.
     return ExtractConfigFacts(_persistence.PackageConfigScratch(),facts);
 }
