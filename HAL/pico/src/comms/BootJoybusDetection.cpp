@@ -35,6 +35,7 @@ public:
     BootJoybusPort(const BootJoybusPort &)=delete;
     BootJoybusPort &operator=(const BootJoybusPort &)=delete;
     bool Ready()const{return acquired;}
+    uint64_t UptimeUs()const{return time_us_64();}
     absolute_time_t Deadline(uint32_t us){return make_timeout_time_us(us);}
     bool Expired(absolute_time_t deadline){return time_reached(deadline);}
     bool LineHigh(){return gpio_get(port.pin);}

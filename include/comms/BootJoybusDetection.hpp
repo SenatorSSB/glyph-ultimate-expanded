@@ -59,13 +59,18 @@ bool Detect(Io &io) {
     return false;
 }
 
-// Each silent GameCube attempt lasts 10 ms. Reuse the former N64 window
-// without releasing and reclaiming the Joybus state machine on each retry.
+// Keep all 13 detection windows even after a long profile load. On a short
+// boot, allow a receiver starting 2.5 s after reset one more 100 ms window
+// to finish its handshake. Noise can consume attempts without a timeout,
+// so cap the number of windows independently of the clock.
 template<class Io, class UsbReady>
 bool DetectGamecubeOrUsb(Io &io, UsbReady usb_ready) {
-    for (unsigned window=0; window<13; ++window) {
+    constexpr unsigned window_us=100000;  // 10 silent GameCube attempts
+    constexpr unsigned boot_guard_us=2600000;
+    for (unsigned window=0; window<boot_guard_us/window_us; ++window) {
+        if (window>=13 && io.UptimeUs()>=boot_guard_us) break;
         if (usb_ready()) return false;
-        if (!io.Ready()) io.Wait(100000);
+        if (!io.Ready()) io.Wait(window_us);
         else if (Detect<false>(io)) return true;
     }
     return false;

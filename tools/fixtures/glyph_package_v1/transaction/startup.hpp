@@ -40,8 +40,10 @@ static void boot(Config &config, InputState inputs, CommunicationBackendId recei
 }
 
 struct Receiver {
+    uint64_t start_us=500000; // Earliest possible start after USB settling.
     unsigned time=0, arrival=UINT32_MAX, sends=0;
     bool available=true;
+    uint64_t UptimeUs() const { return start_us+time; }
     bool Ready() const { return available; }
     void Wait(unsigned us) { time+=us; }
     void Reset() {}
@@ -102,17 +104,42 @@ int run() {
     for (unsigned delay : {0u,100000u,850000u,1000000u,1290000u}) {
         Receiver io;
         io.arrival=delay;
-        need(boot_joybus::DetectGamecubeOrUsb(io,[]{return false;}) && io.sends==1,"late GC");
+        need(boot_joybus::DetectGamecubeOrUsb(io,[]{return false;}) && io.sends==1 &&
+             io.time==delay+4,"GC probe and origin");
         Receiver pc;
         need(!boot_joybus::DetectGamecubeOrUsb(pc,[&]{return pc.time>=delay;}) &&
-             pc.time>=delay && pc.time<=delay+100000,"late USB");
+             pc.time>=delay && pc.time<=delay+100000 && (delay || !pc.time),"late USB");
     }
+    // At 2.5 s the probe lands on the last attempt of a window. The
+    // following window must still service the origin request.
+    Receiver late;
+    late.arrival=2000000;
+    need(boot_joybus::DetectGamecubeOrUsb(late,[]{return false;}) &&
+         late.sends==1 && late.UptimeUs()==2500004,"short boot missed late GameCube");
     for (bool available : {false,true}) {
+        Receiver pc;
+        pc.available=available;
+        need(!boot_joybus::DetectGamecubeOrUsb(pc,[&]{return pc.UptimeUs()>=2500000;}) &&
+             pc.UptimeUs()==2500000,"short boot missed late USB");
         Receiver silent;
         silent.available=available;
         need(!boot_joybus::DetectGamecubeOrUsb(silent,[]{return false;}) &&
-             silent.time==1300000,"unbounded detection or missing USB wait");
+             silent.UptimeUs()==2600000,"short boot silent budget");
+        silent.start_us=4000000;
+        silent.time=0;
+        need(!boot_joybus::DetectGamecubeOrUsb(silent,[]{return false;}) &&
+             silent.time==1300000,"long boot silent budget");
     }
+    struct Noise : Receiver {
+        unsigned attempts=0;
+        unsigned Receive(uint8_t *bytes,unsigned,unsigned) {
+            ++attempts;
+            bytes[0]=0x7f;
+            return 1;
+        }
+    } noise;
+    need(!boot_joybus::DetectGamecubeOrUsb(noise,[]{return false;}) &&
+         noise.attempts==260,"unexpected commands must exhaust a finite budget");
     return 0;
 }
 } // namespace startup_test
