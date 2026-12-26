@@ -34,15 +34,16 @@ void UpdateDirections(ControllerMode &mode, OutputState &o, const FrameState &f)
 }
 
 void ProjectDigital(const PreparedView &v, const ResolvedInputContext &c, OutputState &o, FrameState &f) {
-    // Legacy leaves only these bits unowned. Every ordinary native-owned bit
-    // is assigned once per frame, including clicks/directions/modifiers.
-    o.buttons=(o.buttons&0xf0030000u)|f.buttons;
-    f.ls_route_bypass=Value(v.dpad_gate,c,f)&&(v.dpad_flags&2);
-    if((v.dpad_flags&1)&&Value(v.dpad_gate,c,f)) {
+    // Wire bits 12–13 are L3/R3. OutputState reserves 12–15 for the D-pad.
+    // Replace both clicks every frame, including the frame that releases them.
+    o.buttons=(o.buttons&0xf0000000u)|(f.buttons&0xfffu)|((f.buttons&0x3000u)<<4);
+    const auto dpad = Value(v.dpad_gate,c,f) ? v.dpad_flags : 0;
+    f.ls_route_bypass=dpad&2;
+    if(dpad&1) {
         o.dpadLeft=f.cardinal_activations[0];o.dpadRight=f.cardinal_activations[1];
         o.dpadDown=f.cardinal_activations[2];o.dpadUp=f.cardinal_activations[3];
     }
-    if(Value(v.ls_digital_gate,c,f)&&!((v.dpad_flags&4)&&Value(v.dpad_gate,c,f))) {
+    if(Value(v.ls_digital_gate,c,f)&&!(dpad&4)) {
         o.leftStickLeft=f.cardinal_activations[0];o.leftStickRight=f.cardinal_activations[1];
         o.leftStickDown=f.cardinal_activations[2];o.leftStickUp=f.cardinal_activations[3];
     }

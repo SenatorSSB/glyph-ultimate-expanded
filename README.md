@@ -62,12 +62,16 @@ The examples above are custom layouts. You can rename, change or replace any sta
 
 ### Before you install
 
-> **Beta 1 is for Glyph Mk6 only. Fresh Install erases all profiles and settings.** Back up with the tools for your current firmware first.
+**Glyph Mk6 only.** Download [Senscope](https://github.com/SenatorSSB/senscope-app/releases) and the [firmware](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases) separately.
 
-1. Read the [Fresh Install steps](docs/USAGE.md#which-file-fits) and [supported connections and known issues](docs/CAPABILITIES.md). You can try the editor without installing firmware.
-2. Download the [Mk6 Fresh UF2](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases) for the controller and [Senscope](https://github.com/SenatorSSB/senscope-app/releases) for your computer. They are separate downloads. Players can skip the source archives.
-3. With Glyph unplugged, hold **MB1** (the leftmost small menu button) and connect USB. Release MB1 when the **RPI-RP2** drive appears.
-4. Copy the **Mk6 Fresh UF2** to that drive once. Keep Glyph connected while it restarts. Fresh installs all four starter profiles. No separate wipe is needed.
+| What’s on your Glyph? | Choose one file |
+| --- | --- |
+| Glyph Ultimate Expanded, starting with the public Beta 1 | **Update** (`-update.uf2`) keeps your profiles, order, startup choices and settings. |
+| Stock firmware, another project or an older development build | **Fresh Install** (`-fresh.uf2`) **erases all profiles and settings** and installs four starters. |
+
+1. [Back up first](docs/USAGE.md#which-file-fits). If you already play on Expanded, open the new Senscope first and choose **Download from Glyph → Export saved set**.
+2. With Glyph unplugged, hold **MB1** (the leftmost small menu button) and connect USB. Release MB1 when the **RPI-RP2** drive appears.
+3. Copy just the file you chose to that drive. Keep Glyph connected while it restarts. After an Update, download from Glyph again to check your list.
 
 [If the drive doesn’t appear](docs/USAGE.md#if-the-update-drive-is-missing)
 
@@ -79,7 +83,7 @@ Fresh Install puts **all four starter profiles** on Glyph. Match the buttons on 
 
 ![Everything uses Starter Full, Platform Fighter uses Starter Plat, FGC uses Starter FGC and Split FGC uses Starter Split.](docs/images/plates.svg)
 
-Glyph starts on **Starter Full**. If you have a different plate, open the system menu, choose **Profile** and select the matching starter for your current connection. You can customize it in Senscope.
+After Fresh Install, Glyph starts on **Starter Full**. If you have a different plate, open the system menu, choose **Profile** and select the matching starter for your current connection. You can customize it in Senscope.
 
 ### Manage profiles with Senscope
 

@@ -2,6 +2,7 @@
 
 | What do you want to do? | Start here |
 | --- | --- |
+| Keep my profiles and install a newer version of Expanded | [Update](#which-file-fits) |
 | Install Glyph Ultimate Expanded for the first time | [Fresh Install](#which-file-fits) |
 | Play with a different layout | [Choose a profile on Glyph](#choose-a-profile-on-glyph) |
 | Edit buttons, change the order or set a startup profile | [Download and upload in Senscope](#download-and-upload) |
@@ -22,24 +23,26 @@ If Glyph shows **No Console Detected**, turn on the console or connect the adapt
 
 ## Which file fits?
 
-Use the **Mk6 Fresh UF2** from [Glyph Releases](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases). For beta 1 the filename ends in `-fresh.uf2`. Download [Senscope](https://github.com/SenatorSSB/senscope-app/releases) separately for your computer.
+Download [Senscope](https://github.com/SenatorSSB/senscope-app/releases) for your computer and **one** Mk6 file from [Glyph Releases](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases).
 
-> **Fresh Install erases all profiles, startup choices and settings.** Back up with your current firmware’s tools first. Keep the original firmware if you might switch back. Senscope cannot import profiles from stock firmware or earlier development versions.
+- **Already on Glyph Ultimate Expanded?** Use **Update** (`-update.uf2`) for a working installation from the first public Beta 1 onwards. The update leaves the saved ABI3 profiles, their order, lighting, startup choices and settings in place. Open the new Senscope first. The original app cannot connect to firmware with stick clicks. Choose **Glyph → Download from Glyph**, expand **Profile sets · backups and agent tools**, choose **Export saved set** and disconnect. Finish any [interrupted upload](#recovery) before upgrading.
+- **Installing for the first time or intentionally resetting?** Use **Fresh Install** (`-fresh.uf2`). **This erases all profiles and settings.** Back up with your current firmware’s tools first. Senscope cannot convert profiles from stock firmware or earlier development versions.
 
-1. Check that you have the backup and the Mk6 UF2. Compare the file’s SHA-256 with the value on the release page using the steps below.
+1. Check the filename ending. Compare the SHA-256 with the value for that file in the release.
 2. With Glyph unplugged, hold **MB1** and connect it to your computer with a USB data cable. Release MB1 when the **RPI-RP2** drive appears. [No drive?](#if-the-update-drive-is-missing)
-3. Copy the UF2 once to **RPI-RP2**. Release all buttons and leave the cable connected while Glyph restarts. Look for **Starter Full** on the screen. No separate wipe is needed.
+3. Copy **only that UF2** to **RPI-RP2**. Release all buttons and keep the cable connected while Glyph restarts.
+4. Open **About** and compare the build ID with the release. After Update, reconnect in Configurator and choose **Download from Glyph**. Check your list and startup choices. No restore or upload is needed. After Fresh Install, look for **Starter Full**.
 
 <details>
 <summary>Check the downloaded file on Windows, Mac or Linux</summary>
 
-Open a terminal in the download folder. These examples use the beta 1 filename.
+Open a terminal in the download folder. Replace `your-file.uf2` with the exact name you downloaded.
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash .\glyph-expanded-v0.1.0-beta.1-fresh.uf2 -Algorithm SHA256` |
-| Mac | `shasum -a 256 glyph-expanded-v0.1.0-beta.1-fresh.uf2` |
-| Linux | `sha256sum glyph-expanded-v0.1.0-beta.1-fresh.uf2` |
+| Windows PowerShell | `Get-FileHash .\your-file.uf2 -Algorithm SHA256` |
+| Mac | `shasum -a 256 your-file.uf2` |
+| Linux | `sha256sum your-file.uf2` |
 
 Compare the 64 letters and digits, ignoring capitalization. If they differ, download the UF2 again from the same release and check the new copy before installing.
 
@@ -83,6 +86,12 @@ Use the matching Senscope beta. Open the launcher and keep its small window open
 
 [Illustrated steps in the Senscope handbook](https://github.com/SenatorSSB/senscope-app/blob/main/docs/handbook/10-apply.md)
 
+### Stick clicks
+
+Assign **L3** or **R3** in Senscope to press the left or right stick without moving it. Switch USB, XInput and DInput can send stick clicks. The GameCube adapter ignores them. Other actions on the same button still work.
+
+Use a version of Senscope and firmware that both support stick clicks. Before returning to the original Beta 1 firmware, restore a set without L3 or R3 using the newer pair. The original Beta 1 cannot load a profile that includes either click.
+
 ## Waiting for Glyph
 
 A long list can slow down startup, profile switching, entering Configurator and transferring profiles. For quicker everyday use, back up the full set and keep just your regular profiles on Glyph.
@@ -97,7 +106,7 @@ For a temporary change, go back with **MB1** without saving. The overall level i
 
 Try a USB data cable connected directly to the computer and reconnect with **MB1 already held**. If you see Configurator instead, unplug and check that you’re holding the leftmost menu button.
 
-If MB1 still doesn’t open **RPI-RP2**, use the recessed **BOOTSEL** button. It bypasses the installed firmware. Unplug Glyph, hold **BOOTSEL** while connecting USB, then release it when the drive appears. Continue with step 3 of [Fresh Install](#which-file-fits). If the drive still doesn’t appear, try another data cable and USB port.
+If MB1 still doesn’t open **RPI-RP2**, use the recessed **BOOTSEL** button. It bypasses the installed firmware. Unplug Glyph, hold **BOOTSEL** while connecting USB, then release it when the drive appears. Continue with step 3 with [the same file you chose](#which-file-fits). If the drive still doesn’t appear, try another data cable and USB port.
 
 ## Recovery
 
@@ -111,6 +120,10 @@ A missing confirmation can mean the upload finished. Check what Glyph saved befo
 2. If the app closed while Glyph stayed powered, wait for the write to finish, then unplug and reconnect USB. Return to Configurator and choose **Download from Glyph**.
 3. If Senscope confirms the saved set matches your upload, disconnect and restart Glyph. No second upload is needed.
 4. Otherwise, choose **Review retained set**. Check the profiles and startup defaults, then choose **Upload again**. If the browser copy is gone and Glyph needs recovery, use **Replace entire set from file** with the exact interrupted set.
+
+### If you installed older firmware
+
+The original Beta 1 cannot open a set containing L3 or R3, even in an unused profile. Reinstall the version that last saved your set using its **Update UF2**. Download and back up your profiles in the matching Senscope. To go back to the original firmware, remove all stick clicks and upload the complete set first. Choose Static if you used Reactive or Breathe.
 
 ### If the complete upload cannot restart
 

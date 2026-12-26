@@ -94,8 +94,12 @@ bool EvaluateBundles(const PreparedView &view, const ResolvedInputContext &conte
     ultimate_routed::AxisState next[4];
     uint8_t active_axes = 0;
     for (unsigned axis = 0; axis < 4; ++axis) {
+        // No directions held clears the axis and its history for every SOCD
+        // policy. Both next and the frame already start at zero.
+        const uint8_t held = (selected.directions >> (2*axis)) & 3;
+        if (!held) continue;
         const auto step = ultimate_routed::Step(static_cast<ultimate_routed::Policy>(view.body[20 + axis]),
-                                               axes[axis], selected.directions >> (2*axis));
+                                               axes[axis], held);
         next[axis] = step.next;
         frame.cardinal_activations[2*axis] = step.cleaned & 1;
         frame.cardinal_activations[2*axis + 1] = step.cleaned & 2;

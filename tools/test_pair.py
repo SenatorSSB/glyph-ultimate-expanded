@@ -1,6 +1,8 @@
 """Mutation checks against actual output, with synthetic negative controls."""
 from firmware_pair import ROOT, RESET, reset_input, verify, verify_layout
+import json
 import random
+import subprocess
 import struct
 import sys
 from pathlib import Path
@@ -53,6 +55,40 @@ def check_programming(image, binary, fresh):
     for order in (indexes, reversed(indexes), shuffled + shuffled[:20]):
         if program(image, initial, order) != expected:
             raise AssertionError('ROM programming differs from required flash contents')
+
+
+def check_saved_library(folder, fixtures):
+    """Program each real image over a populated chip and boot its extracted filesystem."""
+    update, = folder.glob('*-update.uf2')
+    fresh, = folder.glob('*-fresh.uf2')
+    harness = fixtures / 'build/package-fault-harness'
+    for name, image, source in (
+            ('update-settings', update, 'brightness'),
+            ('update-full', update, 'replace-full'),
+            ('fresh-full', fresh, 'replace-full')):
+        before = (fixtures / source / 'after.nor').read_bytes()
+        if len(before) != 0x80000:
+            raise AssertionError('wrong fixture size')
+        chip = bytearray(0x200000)
+        chip[0x17f000:0x1ff000] = before
+        data = image.read_bytes()
+        flashed = program(data, chip, range(len(data) // 512))[0x17f000:0x1ff000]
+        if flashed != (before if image == update else bytes(len(before))):
+            raise AssertionError(name + ' unexpected filesystem after programming')
+        out = fixtures / name
+        out.mkdir()
+        volume = out / 'flashed.nor'
+        volume.write_bytes(flashed)
+        log = subprocess.check_output([harness, 'factory-boot', volume, out, '-1'], text=True, timeout=60)
+        boot = json.loads(log.splitlines()[-1])
+        if not boot['normal']:
+            raise AssertionError(name + ' did not boot')
+        if image == update:
+            if boot['programs'] or boot['erases'] or (out / 'after.nor').read_bytes() != before:
+                raise AssertionError(name + ' changed saved profiles or settings during startup')
+        elif (out / 'namespace.bin').read_bytes() != (fixtures / 'fresh/namespace.bin').read_bytes():
+            raise AssertionError('Fresh did not restore the four starters')
+    print('Update retained settings and 30 profiles byte-for-byte. Fresh restored starters.')
 
 
 def check_endings(update):

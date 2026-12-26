@@ -10,6 +10,18 @@ from oracle import trace
 
 def programs():
     """Yield (label, authored profile, chronological expected receiver frames)."""
+    clicks = base()
+    clicks['predicates'] = [predicate('Layer',['original:LT3'])]
+    clicks['gates']['dpad'] = 'true'
+    clicks['dpad']['routeToDpad'] = True
+    clicks['groups'] = [
+        group('RF1',bundle(digital=['leftStickClick']),
+              override('Layer',bundle(digital=['rightStickClick']))),
+        group('RF2',bundle(digital=['rightStickClick','buttonA'])),
+        group('LF3',bundle([LS[0],LS[3]]))]
+    sequence = ['', 'RF1', 'RF1 RF2', 'RF1 RF2 LF3', 'RF1 LT3 RF2 LF3',
+                'RF1 LT3', 'RF2', 'LF3', '']
+    yield 'stick-clicks', clicks, trace(clicks,[s.split() for s in sequence])
     physicals = ('LF3','LF1','LF5','LF2','RT3','RT4','RT2','RT5')
     for policy in POLICIES:
         p = base()
@@ -129,7 +141,8 @@ def bad_bodies():
         ('remapped-menu',term,b'\x31\x10'),('forward',term,b'\x02\x30'),('self',term,b'\x01\x30'),
         ('downstream',term,b'\x01\x20'),('history',term,b'\x01\x40'),('digital-predicate',term,b'\x01\x50'),
         ('modifier-predicate',term,b'\x01\x60'),('input-id',term,b'\x3d\x00'),('predicate-total',24,b'\x01\x03'),
-        ('digital-bit',b+2,b'\x80'),('role',b+3,b'\xff'),('bundle-duplicate',b+4,body[b:b+4]),
+        ('digital-14',b+2,b'\x40'),('digital-15',b+2,b'\x80'),
+        ('role',b+3,b'\xff'),('bundle-duplicate',b+4,body[b:b+4]),
         ('group-source',g,b'\x3d'),('group-menu',g,b'\x31'),('group-order',g+3,body[g:g+1]),
         ('base-ref',g+1,b'\xff'),('ov-count',g+2,b'\x09'),('ov-pred',o,b'\xff'),
         ('ov-bundle',o+1,b'\xff'),('map-duplicate',nine+18,body[nine:nine+18]),

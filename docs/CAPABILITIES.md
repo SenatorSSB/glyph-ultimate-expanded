@@ -16,13 +16,14 @@ You can keep **1–30 profiles** on Glyph. Fresh Install includes four editable 
 ## Known limits
 
 - **Large libraries take longer.** Startup, profile switching, connecting and transfers can slow down. Export the complete set and keep just your regular profiles on Glyph for a faster start.
-- **Brightness can revert.** Recheck **RGB Brightness** after entering Configurator, even if you didn’t upload. This is separate from the button colours saved in each profile.
+- **Button lighting.** In this update, save overall brightness with [MB4](USAGE.md#save-brightness). The original Beta 1 can lose brightness changes and leaves Breathe and Reactive dark.
+- **Stick clicks.** [L3 and R3](USAGE.md#stick-clicks) work on USB. GameCube ignores them. Use the updated Senscope before installing the firmware update.
 - **Interrupted uploads can leave Glyph unable to play.** Keep the recovery copy. [Check what was saved](USAGE.md#recovery) before retrying.
 
 ## Identify Beta 1
 
-Open **About** on Glyph. The version for the Beta 1 Fresh Install is `7565af2`. When reporting a problem, include that number, your plate and how you connected.
+Open **About** on Glyph. The original Beta 1 shows `7565af2`. For an update, check the build ID listed with the UF2. When reporting a problem, include that number, your plate and how you connected.
 
 ## Hardware coverage
 
-Beta 1 was tested on a Glyph Mk6 with the Everything plate, using Mac XInput, direct USB on the original Switch and a GameCube adapter on the original Switch. Other plates, Switch 2, DInput, keyboard, Nunchuk and physical interruption during uploads remain unverified. See [mode selection](../src/core/mode_selection.cpp) and [input handling](../src/core/InputMode.cpp) for the available connections.
+The original Beta 1 was tested on a Glyph Mk6 with the Everything plate, using Mac XInput, direct USB on the original Switch and a GameCube adapter on the original Switch. Other plates, Switch 2, DInput, keyboard, Nunchuk and physical interruption during uploads remain unverified. See [mode selection](../src/core/mode_selection.cpp) and [input handling](../src/core/InputMode.cpp) for the available connections.

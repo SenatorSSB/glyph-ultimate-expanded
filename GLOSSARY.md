@@ -7,7 +7,7 @@
 | Term | What it means |
 | --- | --- |
 | Firmware | The program installed on the controller. The Senscope editor runs on your computer. |
-| UF2 and Fresh Install | A UF2 is a firmware file copied to the controller’s boot drive. The Fresh file in this beta clears all saved profiles and settings and installs four starters. |
+| UF2 | A firmware file copied to the controller’s boot drive. **Update** keeps your Expanded profiles and settings. **Fresh Install** erases them and installs four starters. |
 | MB1 | The leftmost small menu button. Hold it while plugging in USB for the RPI-RP2 firmware drive. Press it after startup for the system menu. |
 | BOOTSEL | Recessed recovery button. Use only if MB1 cannot open the update drive. It bypasses the installed firmware. |
 | System menu | Press MB1 after startup. Choose **Profile** to select a layout or **Connect to Configurator** to edit your profiles in Senscope. |

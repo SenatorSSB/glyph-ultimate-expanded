@@ -79,7 +79,7 @@ bool BundleGroups(const PreparedView &v) {
     const uint8_t *pool = b + v.source_offset;
     if (!BundlePoolOrdered(pool, b[13], 4)) return false;
     for (unsigned i = 0; i < b[13]; ++i, pool += 4) {
-        if ((pool[0] & (pool[0] >> 1) & 0x55) || Read16(pool + 1) > 0xfff ||
+        if ((pool[0] & (pool[0] >> 1) & 0x55) || Read16(pool + 1) > 0x3fff ||
             pool[3] > b[14]) return false;
     }
     unsigned previous = 0, used = 0;

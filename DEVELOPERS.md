@@ -15,7 +15,7 @@ startup to the receiver report.
 
 Use the [build instructions](CONTRIBUTING.md#build-and-test) and
 [tested connections and known issues](docs/CAPABILITIES.md). Beta 1 targets
-**Mk6, Fresh Install and ABI3**. Other modes and message types in the source
+**Mk6, Update and Fresh Install with ABI3**. Other modes and message types in the source
 do not establish support for another firmware or a migration path.
 
 ## RAM and stack
@@ -273,8 +273,10 @@ The final Fresh file includes the reset pages and can be larger.
   regenerates the embedded files, simulates interrupted factory setup and
   tests 30-over-30 replacement, a stale snapshot and interrupted upload retry.
 - For installer or layout changes, follow [the image build steps](CONTRIBUTING.md#reproduce-the-two-mk6-images)
-  and run [the image tests](tools/test_pair.py). Only Fresh Install ships for beta 1.
-- For changes affecting real hardware, record the exact commit, Fresh SHA-256,
+  and run [the image tests](tools/test_pair.py). For each compatible release include both
+  files and checksums. Put Update first and label Fresh Install as destructive.
+  Keep the original Beta 1 file and release unchanged.
+- For changes affecting real hardware, record the exact commit, tested UF2 kind and SHA-256,
   plate, receiver and results. Compare small and full libraries. Time startup,
   profile switching, entering Configurator and verified upload separately.
   A simulated filesystem cannot reproduce USB timing or prove physical recovery.

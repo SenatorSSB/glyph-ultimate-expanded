@@ -58,8 +58,16 @@ The scripts operate only on local files.
 ```sh
 python3 tools/config_metadata.py
 python3 tools/firmware_pair.py ../pair
-python3 tools/test_pair.py ../pair
+python3 tools/test_public.py --pair ../pair
 ```
+
+The pair includes a SHA256SUMS file. The combined test checks both UF2s
+against the BIN, simulates ROM programming and boots the resulting storage
+with the host harness. Update must keep all bytes of the populated volume
+through startup, including a 30-profile set. Fresh must install the starters.
+Before distributing an update, repeat the upgrade with libraries saved on
+the previous public firmware and verify readback with the matching Senscope.
+Keep Update and Fresh separate and include both checksums.
 
 The Update file is the unmodified program. For Fresh Install the wrapper
 first completes the last program sector with up to 15 erased-value (0xff)

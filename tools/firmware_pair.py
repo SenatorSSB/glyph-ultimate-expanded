@@ -118,11 +118,14 @@ def package(build, out):
         fresh = (tmp/'input_with_config_reset.uf2').read_bytes()
     verify(fresh, binary, True)
     out.mkdir(mode=0o700)
-    for name, data in [('fresh', fresh), ('update', update)]:
+    sums = []
+    for name, data in [('update', update), ('fresh', fresh)]:
         file = out / f'glyph-expanded-{version}-{name}.uf2'
         with file.open('xb') as f:
             f.write(data)
+        sums.append(f"{digest(data)}  {file.name}\n")
         print(digest(data), file.name, len(data), 'bytes')
+    (out / 'SHA256SUMS').write_text(''.join(sums), encoding='ascii')
 
 
 if __name__ == '__main__':

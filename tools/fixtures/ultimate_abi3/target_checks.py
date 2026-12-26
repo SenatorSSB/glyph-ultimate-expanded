@@ -51,7 +51,7 @@ def replay(probe, body, rows, context):
         assert probe.evaluate_sample(wire, len(body), histories, mask(held),
                                      mask(mapping.get(s, s) for s in held), 0, 0, 0,
                                      0, ctypes.byref(buttons), coords)
-        flags = (0xa0030000 | row['digital'] |
+        flags = (0xa0000000 | projected(row['digital'], (*range(12),16,17)) |
                  projected(row['digitalCardinals'],(18,19,21,20,22,23,25,24)) |
                  projected(row['dpad'],(14,15,13,12)))
         expected = [*row['ls'], *row['rs'], *row['triggers']]

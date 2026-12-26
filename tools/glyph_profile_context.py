@@ -6,9 +6,10 @@ import re
 import struct
 
 INPUTS=tuple(f'{p}{i}' for p,n in [('LF',16),('RF',16),('LT',8),('RT',8),('MB',12)] for i in range(1,n+1))
-# include/core/state.hpp OutputState bits 0..11; friendly A/B/X/Y names are
-# explicit aliases of a/b/x/y. buttonR (bit5) differs from triggerRDigital (bit7).
-OUTPUTS=('buttonA','buttonB','buttonX','buttonY','buttonL','buttonR','triggerLDigital','triggerRDigital','start','select','home','capture')
+# Bundle bits 0..11 match OutputState. L3/R3 use wire bits 12/13 and
+# OutputState bits 16/17. buttonR (bit 5) differs from triggerRDigital (bit 7).
+OUTPUTS=('buttonA','buttonB','buttonX','buttonY','buttonL','buttonR','triggerLDigital','triggerRDigital','start','select','home','capture',
+         'leftStickClick','rightStickClick')
 DIRECTIONS=('leftStickLeft','leftStickRight','leftStickDown','leftStickUp','rightStickLeft','rightStickRight','rightStickDown','rightStickUp')
 NAME_PATTERN=r'^[A-Za-z][A-Za-z0-9_-]{0,63}$'
 

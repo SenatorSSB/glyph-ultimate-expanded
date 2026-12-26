@@ -272,7 +272,7 @@ def decode_body(body, context):
     modifiers = [f'm{i+1}' for i in range(nm)]
     bundles = []
     for directions, digital, role in records('<BHB', nb):
-        require(role <= nm and digital <= 0xfff, 'bundle output or modifier')
+        require(role <= nm and digital < (1 << len(vocabulary.OUTPUTS)), 'bundle output or modifier')
         bundles.append({'directions': unmask(directions, vocabulary.DIRECTIONS), 'digital': unmask(digital, vocabulary.OUTPUTS),
                         'modifier': modifiers[role-1] if role else None})
     groups0 = records('<BBB', ng)

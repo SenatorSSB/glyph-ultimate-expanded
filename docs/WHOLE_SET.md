@@ -8,7 +8,11 @@ See [player instructions](USAGE.md) and [identity](runtime_config/identity.md).
 
 [Command 10](runtime_config/identity.md#expanded-command-10-extension)
 identifies the service. Require a fresh correlation token, backend 8 and
-contract bytes `02 03 05 01 01 00`. Status 2 selects the normal sequence
+the matching capability flags. This build returns `02 03 05 01 07 00`.
+The original Beta 1 returns `02 03 05 01 01 00` and stores Breathe and
+Reactive colours without displaying them.
+Check the entire set for L3/R3 before BEGIN, including retries. Beta 1 rejects
+even unused bundles with either click. Status 2 selects the normal sequence
 below. For status 3, follow [recovery](#interruption). A version string
 alone cannot establish compatibility.
 

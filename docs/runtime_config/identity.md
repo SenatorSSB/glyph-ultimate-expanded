@@ -42,7 +42,8 @@ identify a boot or authenticate a firmware build.
 
 The [Configurator handler](../../HAL/pico/src/comms/ConfiguratorBackend.cpp)
 sets backend 8 and status 2 (normal) or 3 (recovery). Require bytes 18–23
-to equal `02 03 05 01 01 00` in both cases.
+to match the supported contract in both cases. This firmware sends `02 03 05 01 07 00`.
+Beta 1 sends `02 03 05 01 01 00`.
 
 | Offset | Meaning | Required value |
 | --- | --- | --- |
@@ -50,7 +51,15 @@ to equal `02 03 05 01 01 00` in both cases.
 | 19 | Ultimate ABI | 3 |
 | 20 | Management protocol | 5 |
 | 21 | Whole-set envelope version | 1 |
-| 22–23 | Capability flags | 1 (full replacement only) |
+| 22–23 | Capability flags | 7 (bit 0 whole-set replacement, bit 1 L3/R3, bit 2 Breathe and Reactive) |
+
+Check the complete marker before BEGIN. Accept flags 1 for the original
+profile set, 3 for stick clicks and 7 for stick clicks and animated key
+colours. Reject other combinations. A client must block click bundles on
+flags 1 before writing any slot. All versions can store animation IDs 2
+and 3. Warn when the firmware cannot display them and preserve the data
+on backup and recovery.
+The original Beta 1 client requires flags 1 and will refuse this firmware.
 
 A recovery response permits only [a restricted restart of the interrupted set](../WHOLE_SET.md#interruption).
 It does not establish that the saved Config or storage can support the retry.

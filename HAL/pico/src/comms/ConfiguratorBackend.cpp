@@ -226,7 +226,7 @@ bool ConfiguratorBackend::HandleRuntimeIdentity() {
     response[19] = 3; // Ultimate ABI
     response[20] = 5; // management protocol
     response[21] = 1; // set envelope version
-    runtime_identity::WriteLE(response + 22, 1, 2); // full replacement only
+    runtime_identity::WriteLE(response + 22, 7, 2); // full replacement | L3/R3 | Breathe and Reactive
     return WriteProfilePacket(CMD_RUNTIME_IDENTITY, response, sizeof(response));
 }
 

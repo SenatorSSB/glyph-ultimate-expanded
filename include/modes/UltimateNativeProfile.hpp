@@ -41,7 +41,8 @@ struct PayloadLease {
     bool live = false;
     void Release() { bytes = nullptr; size = 0; live = false; }
 };
-uint16_t Read16(const uint8_t *p);
+// Bundle fields can start at odd addresses. Keep byte loads inline on the frame path.
+inline uint16_t Read16(const uint8_t *p) { return uint16_t(p[0]) | uint16_t(p[1]) << 8; }
 bool Prepare(const uint8_t *body, size_t size, uint32_t generation, PreparedView &view);
 bool CopyProgram(const PreparedView &source, OwnedProgram &destination, uint32_t generation, bool publish = false);
 bool ContextDigest(const GameModeConfig &config, uint8_t digest[32]);

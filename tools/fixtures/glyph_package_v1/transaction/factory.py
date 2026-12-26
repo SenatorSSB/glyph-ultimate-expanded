@@ -160,7 +160,7 @@ def exercise_wide(out, run, cfg, pkg, image, current, boot, seed):
 
     magic, nonce = bytes.fromhex("0aa547524901"), bytes.fromhex("feffffffffffffff")
     _, replies = exchange("identity", image, [magic + bytes([1, 16, 0]) + nonce], True)
-    check(replies == [magic + bytes([2,72,0]) + nonce + bytes([2,8,2,3,5,1,1,0])+bytes(48)], "release contract")
+    check(replies == [magic + bytes([2,72,0]) + nonce + bytes([2,8,2,3,5,1,7,0])+bytes(48)], "release contract")
     targets = [*range(1,9), *range(17,39), *range(41,46), 49]
     bodies = []
     for i in range(30):
@@ -227,6 +227,8 @@ def exercise_wide(out, run, cfg, pkg, image, current, boot, seed):
 
     partial = accepted("cut", image, plan[:15])
     check(not json.loads(run("factory-boot",partial,partial.parent,-1).splitlines()[-1])["normal"], "incomplete set active")
+    _, replies = exchange("identity-recovery", partial, [magic + bytes([1, 16, 0]) + nonce], True)
+    check(replies == [magic + bytes([2,72,0]) + nonce + bytes([3,8,2,3,5,1,7,0])+bytes(48)], "recovery contract")
     retry = frames(bodies,0,0,0,retry=True)
     _, replies = exchange("wrong-retry",partial, [frames(bodies[:-1],0,0,0,retry=True)[0]], True)
     check(replies[0][-1] != 0, "wrong retry token")

@@ -4,6 +4,7 @@
 #include "core/CommunicationBackend.hpp"
 
 #include "rgb/ButtonLocations.hpp"
+#include "rgb/KeyLighting.hpp"
 
 #include <FastLED.h>
 #include <config.pb.h>
@@ -54,18 +55,14 @@ template <uint8_t data_pin, int led_count> class NeoPixelBackend : public Commun
 
         switch(id) {
             case RGB_ANIM_BREATHE:
-                //not a real thing yet lol
-                _config = nullptr;
-                return;
             case RGB_ANIM_REACTIVE_SIMPLE:
-                //not a real thing yet lol
-                _config = nullptr;
-                return;
             case RGB_ANIM_STATIC:
                 // Build new mapping array to give O(n) lookup later.
                 for (size_t i = 0; i < _config->button_colors_count; i++) {
                     ButtonToColorMapping mapping = _config->button_colors[i];
-                    _button_colors[max(0, mapping.button - 1)] = mapping.color;
+                    if (mapping.button > 0 && size_t(mapping.button) <= button_colors_count) {
+                        _button_colors[mapping.button - 1] = mapping.color;
+                    }
                 }
                 break;
             case RGB_ANIM_RAINBOW_SHIFT:
@@ -161,7 +158,21 @@ template <uint8_t data_pin, int led_count> class NeoPixelBackend : public Commun
 
         RgbAnimationId id = _config->animation;
 
-        if(id == RGB_ANIM_STATIC) {
+        if (id == RGB_ANIM_REACTIVE_SIMPLE || id == RGB_ANIM_BREATHE) {
+            // Core 1 only. Sample physical switches once per frame, before remaps.
+            const bool reactive = id == RGB_ANIM_REACTIVE_SIMPLE;
+            const uint64_t down = reactive ? _inputs.buttons : 0;
+            const uint8_t pulse = reactive ? 0 : key_lighting::pulse(time_us_32());
+            for (int i = 0; i < led_count; ++i) {
+                const unsigned key = _button_mappings[i];
+                if (!key || key > button_colors_count) {
+                    _leds[i] = 0;
+                    continue;
+                }
+                _leds[i] = _button_colors[key - 1];
+                _leds[i].nscale8_video(reactive ? key_lighting::level(down, key) : pulse);
+            }
+        } else if(id == RGB_ANIM_STATIC) {
             for (int i = 0; i < led_count; i++) {
                 Button button = this->_button_mappings[i];
                 _leds[i] = _button_colors[max(0, button - 1)];

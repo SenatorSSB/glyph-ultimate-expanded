@@ -6,7 +6,6 @@
 #include <new>
 
 namespace ultimate_native {
-uint16_t Read16(const uint8_t *p) { return uint16_t(p[0]) | uint16_t(p[1]) << 8; }
 namespace {
 CandidateWorkspace candidate;
 PayloadLease candidate_lease;

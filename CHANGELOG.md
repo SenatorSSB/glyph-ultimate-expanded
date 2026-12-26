@@ -1,3 +1,10 @@
+# Beta 1 maintenance · unreleased
+
+- Install the matching Senscope first. [Update](docs/USAGE.md#which-file-fits) keeps existing Expanded profiles and settings. Fresh Install still resets the controller.
+- Start large libraries with fewer reads. Allow more time for late USB hosts and GameCube receivers. Restart normally after using Configurator.
+- Keep menu changes playable across interrupted saves. Retry interrupted uploads with the same set. Save overall brightness with MB4.
+- Keep extreme Switch USB stick positions from reversing direction. Add L3 and R3 for USB and Reactive and Breathe button lighting.
+
 # v0.1.0-beta.1 · Glyph Mk6
 
 ## For players
