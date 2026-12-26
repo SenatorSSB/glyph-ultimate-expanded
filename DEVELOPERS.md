@@ -170,9 +170,10 @@ save explicit and outside gameplay.
 
 ## Startup validation
 
-For managed profiles, [BeginManagedBoot](HAL/pico/src/core/ProfileStorePackage.inc)
-checks the loaded Config digest against the current file while it still owns
-the directory validation workspace. A mismatch enters recovery. A later
+For managed profiles, [BeginManagedBoot](HAL/pico/src/core/ProfileStore.cpp)
+runs the [receipt check](HAL/pico/src/core/ProfileStorePackage.inc) before
+releasing the directory validation workspace. A mismatch between the loaded
+Config digest and the current file enters recovery. A later
 receipt check, menu save or upload makes its own observation. Keep Config
 reuse within one read-only classification of the same file and enforce the
 caller's size limit. The store timing now includes the managed receipt check.
@@ -184,6 +185,11 @@ walk. Every profile still needs its own record, hash and native validation.
 Count lighting references separately for the current and prior Config.
 The [factory tests](tools/fixtures/glyph_package_v1/transaction/factory.py)
 exercise the full library, a mismatched live Config and a late read failure.
+
+For timing comparisons, restore the same LittleFS image before each boot.
+Uploading the same library again can change directory layout and the number
+of flash reads. Keep the receiver's response time fixed and record storage
+validation separately from receiver detection and the first gameplay report.
 
 ## Receiver startup
 
