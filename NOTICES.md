@@ -22,6 +22,7 @@ Original authorship, notices and copyright remain with the respective contributo
 | 2026-12-21 | Replaced individual Configurator profile writes with full-set streaming, validation, interruption recovery and paired host tests. |
 | 2026-12-22 | Removed the retired native engine and associated tools. The beta uses Ultimate ABI3 profiles only. |
 | 2026-12-25 through 2026-12-26 | Revised startup, receiver detection, Configurator recovery, menu saves and Switch axis limits. Added L3/R3, Reactive and Breathe lighting and paired upgrade checks. |
+| 2026-12-31 | Updated the Mk6 image packager to accept Beta 1 patch numbers. |
 
 The modified firmware is licensed under the [GNU General Public License, version 3](LICENSE).
 The [Glyph license](config/glyph/LICENSE) and

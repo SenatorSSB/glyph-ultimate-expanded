@@ -1,4 +1,4 @@
-# Beta 1 maintenance · unreleased
+# v0.1.0-beta.1.1 · Glyph Mk6 · Beta 1, patch 1
 
 - Install the matching Senscope first. [Update](docs/USAGE.md#which-file-fits) keeps existing Expanded profiles and settings. Fresh Install still resets the controller.
 - Start large libraries with fewer reads. Allow more time for late USB hosts and GameCube receivers. Restart normally after using Configurator.

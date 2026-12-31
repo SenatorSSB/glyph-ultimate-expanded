@@ -105,7 +105,7 @@ def compile_tool(work):
 
 def package(build, out):
     version = (ROOT/'VERSION').read_text().strip()
-    demand(re.fullmatch(r'v\d+\.\d+\.\d+(-beta\.\d+)?', version), 'wrong version')
+    demand(re.fullmatch(r'v\d+\.\d+\.\d+(?:-beta\.\d+(?:\.\d+)?)?', version), 'wrong version')
     verify_layout((build/'firmware.map').read_text())
     binary = (build/'firmware.bin').read_bytes()
     update = (build/'firmware.uf2').read_bytes()

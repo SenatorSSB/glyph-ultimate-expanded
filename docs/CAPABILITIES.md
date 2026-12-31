@@ -1,6 +1,6 @@
 # Compatibility and known issues
 
-**Beta 1 is for the Glyph Mk6 and Super Smash Bros. Ultimate.** Use the [matching Senscope beta](https://github.com/SenatorSSB/senscope-app/releases) to edit profiles. The official Limit Labs Configurator, stock firmware and older development builds use different formats. [Back up before switching](USAGE.md#which-file-fits).
+**Beta 1, patch 1 (v0.1.0-beta.1.1) is for the Glyph Mk6 and Super Smash Bros. Ultimate.** Use [Senscope v0.1.0-beta.1.1](https://github.com/SenatorSSB/senscope-app/releases) to edit profiles. The official Limit Labs Configurator, stock firmware and older development builds use different formats. [Back up before switching](USAGE.md#which-file-fits).
 
 ## Choose a connection
 

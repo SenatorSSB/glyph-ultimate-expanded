@@ -62,12 +62,12 @@ The examples above are custom layouts. You can rename, change or replace any sta
 
 ### Before you install
 
-**Glyph Mk6 only.** Download [Senscope](https://github.com/SenatorSSB/senscope-app/releases) and the [firmware](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases) separately.
+**Glyph Mk6 only.** Download [Senscope Beta 1, patch 1](https://github.com/SenatorSSB/senscope-app/releases) and the [firmware](https://github.com/SenatorSSB/glyph-ultimate-expanded/releases) separately.
 
 | What’s on your Glyph? | Choose one file |
 | --- | --- |
 | Glyph Ultimate Expanded, starting with the public Beta 1 | **Update** (`-update.uf2`) keeps your profiles, order, startup choices and settings. |
-| Stock firmware, another project or an older development build | **Fresh Install** (`-fresh.uf2`) **erases all profiles and settings** and installs four starters. |
+| Official Limit Labs firmware, another project or an older development build | **Fresh Install** (`-fresh.uf2`) **erases all profiles and settings** and installs four starters. |
 
 1. [Back up first](docs/USAGE.md#which-file-fits). If you already play on Expanded, open the new Senscope first and choose **Download from Glyph → Export saved set**.
 2. With Glyph unplugged, hold **MB1** (the leftmost small menu button) and connect USB. Release MB1 when the **RPI-RP2** drive appears.
